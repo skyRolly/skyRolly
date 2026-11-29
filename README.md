@@ -17,20 +17,20 @@ skyRolly/skyRolly is a special repository because its README.md appears on the G
   <strong>GitHub Activity</strong><br />
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/ee9c5f8b2181c70b/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/ee9c5f8b2181c70b/stats-light.svg" />
-    <img src="assets/generated/ee9c5f8b2181c70b/stats-dark.svg" width="495" alt="GitHub statistics: annual contributions, commits, pull requests, stars, commit repositories and public repositories" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/a32ee5fb797326e9/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/a32ee5fb797326e9/stats-light.svg" />
+    <img src="assets/generated/a32ee5fb797326e9/stats-dark.svg" width="495" alt="GitHub statistics: annual contributions, commits, pull requests, stars, commit repositories and public repositories" />
   </picture>
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/ee9c5f8b2181c70b/languages-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/ee9c5f8b2181c70b/languages-light.svg" />
-    <img src="assets/generated/ee9c5f8b2181c70b/languages-dark.svg" width="495" alt="Top programming languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/a32ee5fb797326e9/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/a32ee5fb797326e9/languages-light.svg" />
+    <img src="assets/generated/a32ee5fb797326e9/languages-dark.svg" width="495" alt="Top programming languages" />
   </picture>
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/ee9c5f8b2181c70b/contributions-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/ee9c5f8b2181c70b/contributions-light.svg" />
-    <img src="assets/generated/ee9c5f8b2181c70b/contributions-dark.svg" width="495" alt="Contribution activity over the last 90 days" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/a32ee5fb797326e9/contributions-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/a32ee5fb797326e9/contributions-light.svg" />
+    <img src="assets/generated/a32ee5fb797326e9/contributions-dark.svg" width="495" alt="Contribution activity over the last 90 days" />
   </picture>
 </div>
