@@ -5,7 +5,7 @@ skyRolly/skyRolly is a special repository because its README.md appears on the G
 <div align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/profile-banner-sunset-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/profile-banner-sunset-light.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/profile-banner-clean-sunset-light.svg" />
     <img src="assets/profile-banner-sunset-dark.svg" width="495" alt="skyRolly — Audio engineering and software development. Mixing and mastering, audio DSP, C++ and JUCE." />
   </picture>
   <br /><br />
