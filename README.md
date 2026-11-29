@@ -19,15 +19,15 @@ skyRolly/skyRolly is a special repository because its README.md appears on the G
 <div align="center">
   <strong>GitHub Activity</strong><br /><br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api?username=skyRolly&amp;card_width=495&amp;border_radius=9&amp;bg_color=21102f&amp;text_color=fff1f5&amp;title_color=ff78cb&amp;icon_color=ffab78&amp;border_color=673176&amp;disable_animations=true&amp;show_icons=true&amp;hide_rank=true&amp;hide=issues&amp;show=contributions&amp;contribs_include_own_repos=true&amp;custom_title=GitHub%20Stats" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api?username=skyRolly&amp;card_width=495&amp;border_radius=9&amp;bg_color=fff5f9&amp;text_color=441750&amp;title_color=97117e&amp;icon_color=b84652&amp;border_color=e5b4d8&amp;disable_animations=true&amp;show_icons=true&amp;hide_rank=true&amp;hide=issues&amp;show=contributions&amp;contribs_include_own_repos=true&amp;custom_title=GitHub%20Stats" />
-    <img src="https://github-stats-extended.vercel.app/api?username=skyRolly&amp;card_width=495&amp;border_radius=9&amp;bg_color=21102f&amp;text_color=fff1f5&amp;title_color=ff78cb&amp;icon_color=ffab78&amp;border_color=673176&amp;disable_animations=true&amp;show_icons=true&amp;hide_rank=true&amp;hide=issues&amp;show=contributions&amp;contribs_include_own_repos=true&amp;custom_title=GitHub%20Stats" width="495" alt="GitHub statistics: contributions, commits, pull requests, stars and contributed repositories" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg" />
+    <img src="assets/stats-dark.svg" width="495" alt="GitHub statistics: annual contributions, commits, pull requests, stars, commit repositories and 90-day contributions" />
   </picture>
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=skyRolly&amp;card_width=495&amp;border_radius=9&amp;bg_color=21102f&amp;text_color=fff1f5&amp;title_color=ff78cb&amp;icon_color=ffab78&amp;border_color=673176&amp;disable_animations=true&amp;layout=compact&amp;langs_count=9&amp;custom_title=Top%20Languages" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-stats-extended.vercel.app/api/top-langs?username=skyRolly&amp;card_width=495&amp;border_radius=9&amp;bg_color=fff5f9&amp;text_color=441750&amp;title_color=97117e&amp;icon_color=b84652&amp;border_color=e5b4d8&amp;disable_animations=true&amp;layout=compact&amp;langs_count=9&amp;custom_title=Top%20Languages" />
-    <img src="https://github-stats-extended.vercel.app/api/top-langs?username=skyRolly&amp;card_width=495&amp;border_radius=9&amp;bg_color=21102f&amp;text_color=fff1f5&amp;title_color=ff78cb&amp;icon_color=ffab78&amp;border_color=673176&amp;disable_animations=true&amp;layout=compact&amp;langs_count=9&amp;custom_title=Top%20Languages" width="495" alt="Top programming languages" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/languages-light.svg" />
+    <img src="assets/languages-dark.svg" width="495" alt="Top programming languages" />
   </picture>
   <br />
   <picture>

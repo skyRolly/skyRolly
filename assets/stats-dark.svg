@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="183" viewBox="0 0 495 183" role="img" aria-labelledby="title desc">
+<title id="title">GitHub Stats</title><desc id="desc">Contributions · 1y: 1,411; Commits · 1y: 988; Pull requests · 1y: 372; Stars earned: 6; Commit repos · 1y: 7; Contributions · 90d: 1,026</desc>
+<rect x=".5" y=".5" width="494" height="182" rx="9" fill="#21102f" stroke="#673176"/>
+<g font-family="Segoe UI, Ubuntu, sans-serif">
+<text x="25" y="34" font-size="18" font-weight="600" fill="#ff78cb">GitHub Stats</text>
+<line x1="25" x2="470" y1="108" y2="108" stroke="#673176" stroke-opacity=".5"/>
+<text x="25" y="75" font-size="24" font-weight="600" fill="#fff1f5">1,411</text>
+<text x="25" y="92" font-size="11" fill="#fff1f5" opacity=".8">Contributions · 1y</text>
+<text x="178" y="75" font-size="24" font-weight="600" fill="#fff1f5">988</text>
+<text x="178" y="92" font-size="11" fill="#fff1f5" opacity=".8">Commits · 1y</text>
+<text x="331" y="75" font-size="24" font-weight="600" fill="#fff1f5">372</text>
+<text x="331" y="92" font-size="11" fill="#fff1f5" opacity=".8">Pull requests · 1y</text>
+<text x="25" y="138" font-size="24" font-weight="600" fill="#fff1f5">6</text>
+<text x="25" y="155" font-size="11" fill="#fff1f5" opacity=".8">Stars earned</text>
+<text x="178" y="138" font-size="24" font-weight="600" fill="#fff1f5">7</text>
+<text x="178" y="155" font-size="11" fill="#fff1f5" opacity=".8">Commit repos · 1y</text>
+<text x="331" y="138" font-size="24" font-weight="600" fill="#fff1f5">1,026</text>
+<text x="331" y="155" font-size="11" fill="#fff1f5" opacity=".8">Contributions · 90d</text>
+</g>
+</svg>
