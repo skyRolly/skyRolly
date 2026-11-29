@@ -27,8 +27,8 @@ skyRolly/skyRolly is a special repository because its README.md appears on the G
   </picture>
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=skyRolly&amp;days=90&amp;custom_title=Last%2090%20Days&amp;radius=9&amp;height=350&amp;bg_color=21102f&amp;color=fff1f5&amp;title_color=ff78cb&amp;border_color=673176&amp;line=ff78cb&amp;point=ff78cb&amp;area=true&amp;area_color=ee26a9&amp;grid=false" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=skyRolly&amp;days=90&amp;custom_title=Last%2090%20Days&amp;radius=9&amp;height=350&amp;bg_color=fff5f9&amp;color=441750&amp;title_color=97117e&amp;border_color=e5b4d8&amp;line=b51a91&amp;point=b51a91&amp;area=true&amp;area_color=ee26a9&amp;grid=false" />
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=skyRolly&amp;days=90&amp;custom_title=Last%2090%20Days&amp;radius=9&amp;height=350&amp;bg_color=21102f&amp;color=fff1f5&amp;title_color=ff78cb&amp;border_color=673176&amp;line=ff78cb&amp;point=ff78cb&amp;area=true&amp;area_color=ee26a9&amp;grid=false" width="495" alt="Contribution activity over the last 90 days" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.pumbas.net/api/contributions/skyRolly?days=90&amp;colour=ff78cb&amp;bgColour=21102f&amp;dotColour=ffab78&amp;borderRadius=9" />
+    <source media="(prefers-color-scheme: light)" srcset="https://github.pumbas.net/api/contributions/skyRolly?days=90&amp;colour=b51a91&amp;bgColour=fff5f9&amp;dotColour=b84652&amp;borderRadius=9" />
+    <img src="https://github.pumbas.net/api/contributions/skyRolly?days=90&amp;colour=ff78cb&amp;bgColour=21102f&amp;dotColour=ffab78&amp;borderRadius=9" width="495" alt="Contribution activity over the last 90 days" />
   </picture>
 </div>
