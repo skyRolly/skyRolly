@@ -27,8 +27,8 @@ skyRolly/skyRolly is a special repository because its README.md appears on the G
   </picture>
   <br />
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.pumbas.net/api/contributions/skyRolly?days=90&amp;colour=ff78cb&amp;bgColour=21102f&amp;dotColour=ffab78&amp;borderRadius=9" />
-    <source media="(prefers-color-scheme: light)" srcset="https://github.pumbas.net/api/contributions/skyRolly?days=90&amp;colour=b51a91&amp;bgColour=fff5f9&amp;dotColour=b84652&amp;borderRadius=9" />
-    <img src="https://github.pumbas.net/api/contributions/skyRolly?days=90&amp;colour=ff78cb&amp;bgColour=21102f&amp;dotColour=ffab78&amp;borderRadius=9" width="495" alt="Contribution activity over the last 90 days" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/contributions-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/contributions-light.svg" />
+    <img src="assets/contributions-dark.svg" width="495" alt="Contribution activity over the last 90 days" />
   </picture>
 </div>
