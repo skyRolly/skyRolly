@@ -10,12 +10,12 @@
       <stop offset="100%" stop-color="#ff8858"/>
     </linearGradient>
     <linearGradient id="wave" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ffc9dc" stop-opacity=".46"/>
-      <stop offset="23%" stop-color="#ffc9dc" stop-opacity=".20"/>
+      <stop offset="0%" stop-color="#ffc9dc" stop-opacity=".30"/>
+      <stop offset="23%" stop-color="#ffc9dc" stop-opacity=".13"/>
       <stop offset="33%" stop-color="#ffc9dc" stop-opacity="0"/>
       <stop offset="67%" stop-color="#ffc9dc" stop-opacity="0"/>
-      <stop offset="77%" stop-color="#ffc9dc" stop-opacity=".20"/>
-      <stop offset="100%" stop-color="#ffc9dc" stop-opacity=".46"/>
+      <stop offset="77%" stop-color="#ffc9dc" stop-opacity=".13"/>
+      <stop offset="100%" stop-color="#ffc9dc" stop-opacity=".30"/>
     </linearGradient>
     <radialGradient id="focus">
       <stop offset="0%" stop-color="#321044" stop-opacity=".48"/>
@@ -29,6 +29,6 @@
   <g text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
     <text x="247.5" y="62" fill="#fff9f7" font-size="39" font-weight="700" letter-spacing=".4">skyRolly</text>
     <text x="247.5" y="88" fill="#fff5f7" font-size="13" font-weight="600">Audio Engineering · Software Development</text>
-    <text x="247.5" y="109" fill="#fff5f7" font-size="12" font-weight="500">Mixing &amp; Mastering · Audio DSP · C++ / JUCE</text>
+    <text x="247.5" y="109" fill="#fff5f7" font-size="11.5" font-weight="400" letter-spacing=".35">Mixing &amp; Mastering · Audio DSP · C++ / JUCE</text>
   </g>
 </svg>

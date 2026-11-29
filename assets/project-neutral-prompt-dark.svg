@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="242" height="130" viewBox="0 0 242 130" role="img" aria-labelledby="title desc">
+<title id="title">neutral-prompt</title><desc id="desc">Frame decisions without pre-answering them</desc>
+<rect x=".5" y=".5" width="241" height="129" rx="9" fill="#21102f" stroke="#673176"/>
+<g fill="none" stroke="#ffab78" stroke-width="1.5" stroke-linejoin="round"><path d="M17 16h22v14H28l-6 5v-5h-5zM22 21h12m-12 4h8" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path d="M216 16h9v9m0-9-10 10" fill="none" stroke="#cbb2d0" stroke-width="1.3" stroke-linecap="round"/>
+<g font-family="Segoe UI, Ubuntu, sans-serif">
+<text x="17" y="57" font-size="18" font-weight="600" fill="#ff78cb">Neutral Prompt</text>
+<text x="17" y="81" font-size="11.5" fill="#fff1f5">Frame decisions without</text>
+<text x="17" y="95" font-size="11.5" fill="#fff1f5">pre-answering them</text>
+<text x="17" y="118" font-size="9" letter-spacing=".7" fill="#cbb2d0">CODING AGENT SKILL</text>
+</g></svg>
