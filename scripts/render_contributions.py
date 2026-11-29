@@ -2,6 +2,8 @@
 """Render a rolling 90-day GitHub contribution chart in both profile themes."""
 import datetime as dt
 import json
+import hashlib
+import shutil
 import math
 import os
 from pathlib import Path
@@ -140,6 +142,13 @@ def fetch_stats():
 
 def fetch_repos():
     login = os.environ.get("GITHUB_REPOSITORY_OWNER", "skyRolly")
+    public_repos = graphql("""
+    query($login: String!) {
+      user(login: $login) {
+        repositories(first: 1, ownerAffiliations: OWNER, privacy: PUBLIC) { totalCount }
+      }
+    }
+    """, {"login": login})["user"]["repositories"]["totalCount"]
     after = None
     languages = defaultdict(int)
     colors = {}
@@ -179,7 +188,7 @@ def fetch_repos():
         after = data["pageInfo"]["endCursor"]
         if not after:
             raise RuntimeError("Missing repository pagination cursor")
-    return stars, languages, colors
+    return stars, languages, colors, public_repos
 
 
 def frame(title, height, theme, desc):
@@ -199,14 +208,14 @@ def finish(parts):
     return svg
 
 
-def render_stats(stats, stars, counts, theme):
+def render_stats(stats, stars, public_repos, theme):
     metrics = [
         ("Contributions · 1y", stats["contributionCalendar"]["totalContributions"]),
         ("Commits · 1y", stats["totalCommitContributions"]),
         ("Pull requests · 1y", stats["totalPullRequestContributions"]),
         ("Stars earned", stars),
         ("Commit repos · 1y", stats["totalRepositoriesWithContributedCommits"]),
-        ("Contributions · 90d", sum(counts)),
+        ("Public repositories", public_repos),
     ]
     c = theme
     parts = frame("GitHub Stats", 183, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
@@ -248,38 +257,48 @@ def render_languages(languages, colors, theme):
     return finish(parts)
 
 
-def migrate_readme(text):
-    # Only replace known card URLs after every SVG has been successfully rendered.
-    pattern = r'https://github-stats-extended\.vercel\.app/api(/top-langs)?\?[^"]+'
-    def replacement(match):
-        card = "languages" if match.group(1) else "stats"
-        mode = "light" if "bg_color=fff5f9" in match.group() else "dark"
-        return f"assets/{card}-{mode}.svg"
-    updated, count = re.subn(pattern, replacement, text)
-    if count == 6:
-        return updated.replace("GitHub statistics: contributions, commits, pull requests, stars and contributed repositories",
-                               "GitHub statistics: annual contributions, commits, pull requests, stars, commit repositories and 90-day contributions")
-    if count == 0 and all(text.count(f"assets/{card}-dark.svg") == 2 and text.count(f"assets/{card}-light.svg") == 1 for card in ("stats", "languages")):
-        return text
-    raise RuntimeError("Unexpected statistics card markup; refusing to rewrite README")
+def versioned_readme(text, outputs):
+    # One content digest for all six cards, so a README never mixes batches.
+    digest = hashlib.sha256()
+    for name, svg in sorted(outputs.items()):
+        digest.update(name.encode("utf-8") + b"\x00" + svg.encode("utf-8") + b"\x00")
+    version = digest.hexdigest()[:16]
+    pattern = r'assets/(?:generated/[0-9a-f]{16}/)?((?:stats|languages|contributions)-(?:dark|light))\.svg(?=")'
+    updated, count = re.subn(pattern, lambda m: f"assets/generated/{version}/{m.group(1)}.svg", text)
+    if count != 9:
+        raise RuntimeError("Unexpected statistics card markup; refusing to rewrite README")
+    updated = updated.replace("commit repositories and 90-day contributions",
+                              "commit repositories and public repositories")
+    return updated, version
 
 
 def main():
     dates, counts = fetch_days()
     stats = fetch_stats()
-    stars, languages, colors = fetch_repos()
+    stars, languages, colors, public_repos = fetch_repos()
     outputs = {}
     for mode, theme in THEMES.items():
         outputs[f"contributions-{mode}"] = render(dates, counts, theme)
-        outputs[f"stats-{mode}"] = render_stats(stats, stars, counts, theme)
+        outputs[f"stats-{mode}"] = render_stats(stats, stars, public_repos, theme)
         outputs[f"languages-{mode}"] = render_languages(languages, colors, theme)
     readme = ROOT / "README.md"
     original = readme.read_text(encoding="utf-8")
-    updated = migrate_readme(original)
+    updated, version = versioned_readme(original, outputs)
+    generated = ROOT / "assets" / "generated"
+    destination = generated / version
+    destination.mkdir(parents=True, exist_ok=True)
     for name, svg in outputs.items():
+        # Preserve stable asset paths for existing direct links.
         (ROOT / "assets" / f"{name}.svg").write_text(svg, encoding="utf-8")
+        (destination / f"{name}.svg").write_text(svg, encoding="utf-8")
     if updated != original:
+        # Keep the prior batch as well for visitors with a cached README.
+        previous = set(re.findall(r"assets/generated/([0-9a-f]{16})/", original))
         readme.write_text(updated, encoding="utf-8")
+        for folder in generated.iterdir():
+            if (folder.is_dir() and re.fullmatch(r"[0-9a-f]{16}", folder.name)
+                    and folder.name not in previous | {version}):
+                shutil.rmtree(folder)
 
 
 if __name__ == "__main__":

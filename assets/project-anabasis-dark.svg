@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="242" height="130" viewBox="0 0 242 130" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="245" height="115" viewBox="0 0 245 115" role="img" aria-labelledby="title desc">
 <title id="title">Anabasis</title><desc id="desc">Loudness maximizer</desc>
-<rect x=".5" y=".5" width="241" height="129" rx="9" fill="#21102f" stroke="#673176"/>
+<rect x=".5" y=".5" width="244" height="114" rx="9" fill="#21102f" stroke="#673176"/>
 <g fill="none" stroke="#ffab78" stroke-width="1.5" stroke-linejoin="round"><path d="M17 29v-10m5 13V16m5 18V12m5 20V16m5 13V19" stroke-linecap="round"/></g>
-<path d="M216 16h9v9m0-9-10 10" fill="none" stroke="#cbb2d0" stroke-width="1.3" stroke-linecap="round"/>
+<path d="M219 16h9v9m0-9-10 10" fill="none" stroke="#cbb2d0" stroke-width="1.3" stroke-linecap="round"/>
 <g font-family="Segoe UI, Ubuntu, sans-serif">
-<text x="17" y="57" font-size="18" font-weight="600" fill="#ff78cb">Anabasis</text>
-<text x="17" y="81" font-size="11.5" fill="#fff1f5">Loudness maximizer</text>
-<text x="17" y="118" font-size="9" letter-spacing=".7" fill="#cbb2d0">AUDIO DSP</text>
+<text x="17" y="55" font-size="18" font-weight="600" fill="#ff78cb">Anabasis</text>
+<text x="17" y="75" font-size="11.5" fill="#fff1f5">Loudness maximizer</text>
+<text x="17" y="102" font-size="9" letter-spacing=".7" fill="#cbb2d0">AUDIO DSP</text>
 </g></svg>
