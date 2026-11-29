@@ -16,8 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DAYS = 90
 THEMES = {
-    "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#673176"),
-    "light": dict(bg="#fff5f9", text="#441750", title="#97117e", line="#b51a91", border="#e5b4d8"),
+    "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#754084", muted="#cbb2d0"),
+    "light": dict(bg="#fcf7fc", text="#3b2245", title="#97117e", line="#b51a91", border="#dfc1de", muted="#765478"),
 }
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -80,7 +80,7 @@ def render(dates, counts, theme):
         '<title id="title">Last 90 Days</title>',
         f'<desc id="desc">{sum(counts)} contributions from {dates[0]} to {dates[-1]}.</desc>',
         f'<rect x="0.5" y="0.5" width="494" height="189" rx="9" fill="{c["bg"]}" stroke="{c["border"]}"/>',
-        '<g font-family="Segoe UI, Ubuntu, sans-serif">',
+        '<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">',
         f'<text x="25" y="34" font-size="18" font-weight="600" fill="{c["title"]}">Last 90 Days</text>',
         f'<text x="470" y="33" text-anchor="end" font-size="11" fill="{c["text"]}">{sum(counts):,} contributions</text>',
     ]
@@ -197,8 +197,8 @@ def frame(title, height, theme, desc):
         f'<svg xmlns="http://www.w3.org/2000/svg" width="495" height="{height}" viewBox="0 0 495 {height}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>',
         f'<rect x=".5" y=".5" width="494" height="{height-1}" rx="9" fill="{c["bg"]}" stroke="{c["border"]}"/>',
-        '<g font-family="Segoe UI, Ubuntu, sans-serif">',
-        f'<text x="25" y="34" font-size="18" font-weight="600" fill="{c["title"]}">{escape(title)}</text>',
+        '<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">',
+        f'<text x="25" y="32" font-size="18" font-weight="600" fill="{c["title"]}">{escape(title)}</text>',
     ]
 
 
@@ -218,20 +218,21 @@ def render_stats(stats, stars, public_repos, theme):
         ("Public repositories", public_repos),
     ]
     c = theme
-    parts = frame("GitHub Stats", 183, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
-    parts.append(f'<line x1="25" x2="470" y1="108" y2="108" stroke="{c["border"]}" stroke-opacity=".5"/>')
+    parts = frame("GitHub Stats", 175, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
+    parts.append(f'<line x1="25" x2="470" y1="103" y2="103" stroke="{c["border"]}" stroke-opacity=".5"/>')
     for i, (label, value) in enumerate(metrics):
         x = 25 + (i % 3) * 153
-        y = 75 + (i // 3) * 63
-        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["text"]}">{value:,}</text>')
-        parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["text"]}" opacity=".8">{escape(label)}</text>')
+        y = 72 + (i // 3) * 61
+        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{value:,}</text>')
+        parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["muted"]}">{escape(label)}</text>')
     return finish(parts)
 
 
 def render_languages(languages, colors, theme):
     c = theme
     total = sum(languages.values())
-    parts = frame("Top Languages", 148, c, "Language byte shares in owned public non-fork repositories, excluding the profile repository.")
+    parts = frame("Top Languages", 135, c, "Language byte shares in owned public non-fork repositories, excluding the profile repository.")
+    parts.append(f'<text x="470" y="31" text-anchor="end" font-size="10" fill="{c["muted"]}">By code volume</text>')
     if not total:
         parts.append(f'<text x="25" y="78" font-size="12" fill="{c["text"]}">No language data available</text>')
         return finish(parts)
@@ -241,17 +242,17 @@ def render_languages(languages, colors, theme):
     remainder = total - sum(size for _, size, _ in shown)
     if remainder:
         shown.append(("Others", remainder, "#8b8294"))
-    parts.append('<defs><clipPath id="bar"><rect x="25" y="52" width="445" height="8" rx="4"/></clipPath></defs>')
+    parts.append('<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="9" rx="4.5"/></clipPath></defs>')
     parts.append('<g clip-path="url(#bar)">')
     x = 25
     for name, size, color in shown:
         width = 445 * size / total
-        parts.append(f'<rect x="{x:.5f}" y="52" width="{width:.5f}" height="8" fill="{color}"/>')
+        parts.append(f'<rect x="{x:.5f}" y="49" width="{width:.5f}" height="9" fill="{color}"/>')
         x += width
     parts.append('</g>')
     for i, (name, size, color) in enumerate(shown):
         x = 25 + (i % 3) * 153
-        y = 83 + (i // 3) * 28
+        y = 80 + (i // 3) * 26
         parts.append(f'<circle cx="{x+4}" cy="{y}" r="4" fill="{color}"/>')
         parts.append(f'<text x="{x+15}" y="{y+4}" font-size="11" fill="{c["text"]}">{escape(name)} {size/total:.1%}</text>')
     return finish(parts)

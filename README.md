@@ -2,20 +2,20 @@
 skyRolly/skyRolly is a special repository because its README.md appears on the GitHub profile.
 --->
 
-<p align="center">
+<div align="center">
   <picture>
-    <img src="assets/profile-banner.svg" width="495" alt="skyRolly — Audio engineering and software development. Mixing and mastering, audio DSP, C++ and JUCE." />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/profile-banner-sunset-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/profile-banner-sunset-light.svg" />
+    <img src="assets/profile-banner-sunset-dark.svg" width="495" alt="skyRolly — Audio engineering and software development. Mixing and mastering, audio DSP, C++ and JUCE." />
   </picture>
-</p>
-
-<div align="center">
+  <br /><br />
   <strong>Selected Projects</strong><br />
-  <a href="https://github.com/skyRolly/Anamorph"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-anamorph-compact-v2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-anamorph-compact-v2-light.svg" /><img src="assets/project-anamorph-compact-v2-dark.svg" width="245" alt="Anamorph — Stereo imaging" /></picture></a> <a href="https://github.com/skyRolly/Anabasis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-anabasis-compact-v2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-anabasis-compact-v2-light.svg" /><img src="assets/project-anabasis-compact-v2-dark.svg" width="245" alt="Anabasis — Loudness maximizer" /></picture></a><br />
-  <a href="https://github.com/skyRolly/third-person-readable-maps"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-readable-maps-compact-v4-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-readable-maps-compact-v4-light.svg" /><img src="assets/project-readable-maps-compact-v4-dark.svg" width="245" alt="Third Person Readable Maps — Read held maps in third-person view" /></picture></a> <a href="https://github.com/skyRolly/neutral-prompt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-neutral-prompt-compact-v2-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-neutral-prompt-compact-v2-light.svg" /><img src="assets/project-neutral-prompt-compact-v2-dark.svg" width="245" alt="neutral-prompt — Frame decisions without pre-answering them" /></picture></a>
-</div>
-
-<div align="center">
+  <br />
+  <a href="https://github.com/skyRolly/Anamorph"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-anamorph-sunset-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-anamorph-sunset-light.svg" /><img src="assets/project-anamorph-sunset-dark.svg" width="245" alt="Anamorph — Stereo imaging" /></picture></a> <a href="https://github.com/skyRolly/Anabasis"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-anabasis-sunset-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-anabasis-sunset-light.svg" /><img src="assets/project-anabasis-sunset-dark.svg" width="245" alt="Anabasis — Loudness maximizer" /></picture></a><br />
+  <a href="https://github.com/skyRolly/third-person-readable-maps"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-readable-maps-sunset-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-readable-maps-sunset-light.svg" /><img src="assets/project-readable-maps-sunset-dark.svg" width="245" alt="Third Person Readable Maps — Read held maps in third-person view" /></picture></a> <a href="https://github.com/skyRolly/neutral-prompt"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-neutral-prompt-sunset-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="assets/project-neutral-prompt-sunset-light.svg" /><img src="assets/project-neutral-prompt-sunset-dark.svg" width="245" alt="neutral-prompt — Frame decisions without pre-answering them" /></picture></a>
+  <br /><br />
   <strong>GitHub Activity</strong><br />
+  <br />
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/generated/ee9c5f8b2181c70b/stats-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="assets/generated/ee9c5f8b2181c70b/stats-light.svg" />
