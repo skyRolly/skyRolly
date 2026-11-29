@@ -268,8 +268,6 @@ def versioned_readme(text, outputs):
     updated, count = re.subn(pattern, lambda m: f"assets/generated/{version}/{m.group(1)}.svg", text)
     if count != 9:
         raise RuntimeError("Unexpected statistics card markup; refusing to rewrite README")
-    updated = updated.replace("commit repositories and 90-day contributions",
-                              "commit repositories and public repositories")
     return updated, version
 
 
