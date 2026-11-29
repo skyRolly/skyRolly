@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DAYS = 90
 THEMES = {
     "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#754084", muted="#cbb2d0"),
-    "light": dict(bg="#fcf7fc", text="#3b2245", title="#97117e", line="#b51a91", border="#dfc1de", muted="#765478"),
+    "light": dict(bg="#fcf6fa", text="#462039", title="#b01479", line="#d0208c", border="#e6bed7", muted="#85536f"),
 }
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
