@@ -18,9 +18,9 @@
     </linearGradient>
     <linearGradient id="sky-motion" x1="0%" y1="0%" x2="16%" y2="100%">
       <stop offset="0%" stop-color="#52117e"/>
-      <stop offset="28%" stop-color="#76158e"><animate attributeName="offset" values="28%;24%;28%;32%;28%" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></stop>
-      <stop offset="56%" stop-color="#9b1886"><animate attributeName="offset" values="56%;51%;56%;61%;56%" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></stop>
-      <stop offset="78%" stop-color="#d92c83"><animate attributeName="offset" values="78%;73%;78%;83%;78%" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></stop>
+      <stop offset="28%" stop-color="#76158e"><animate attributeName="offset" values="0.28;0.24;0.28;0.32;0.28" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></stop>
+      <stop offset="56%" stop-color="#9b1886"><animate attributeName="offset" values="0.56;0.51;0.56;0.61;0.56" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></stop>
+      <stop offset="78%" stop-color="#d92c83"><animate attributeName="offset" values="0.78;0.73;0.78;0.83;0.78" dur="18s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.25;.5;.75;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/></stop>
       <stop offset="100%" stop-color="#f67f62"/>
     </linearGradient>
     <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="16" y1="75" x2="478" y2="75">
