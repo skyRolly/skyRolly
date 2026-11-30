@@ -17,26 +17,26 @@ skyRolly/skyRolly is a special repository because its README.md appears on the G
   <strong>GitHub Activity</strong><br />
   <br />
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/generated/30c84d9dd33799e3/stats-dark-motion.svg" />
-    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/generated/30c84d9dd33799e3/stats-light-motion.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/30c84d9dd33799e3/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/30c84d9dd33799e3/stats-light.svg" />
-    <img src="assets/generated/30c84d9dd33799e3/stats-dark.svg" width="495" alt="GitHub statistics: annual contributions, commits, pull requests, stars, commit repositories and public repositories" />
+    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/generated/4ed40bfa871ec9d8/stats-dark-motion.svg" />
+    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/generated/4ed40bfa871ec9d8/stats-light-motion.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/4ed40bfa871ec9d8/stats-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/4ed40bfa871ec9d8/stats-light.svg" />
+    <img src="assets/generated/4ed40bfa871ec9d8/stats-dark.svg" width="495" alt="GitHub statistics: annual contributions, commits, pull requests, stars, commit repositories and public repositories" />
   </picture>
   <br />
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/generated/30c84d9dd33799e3/languages-dark-motion.svg" />
-    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/generated/30c84d9dd33799e3/languages-light-motion.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/30c84d9dd33799e3/languages-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/30c84d9dd33799e3/languages-light.svg" />
-    <img src="assets/generated/30c84d9dd33799e3/languages-dark.svg" width="495" alt="Top programming languages" />
+    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/generated/4ed40bfa871ec9d8/languages-dark-motion.svg" />
+    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/generated/4ed40bfa871ec9d8/languages-light-motion.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/4ed40bfa871ec9d8/languages-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/4ed40bfa871ec9d8/languages-light.svg" />
+    <img src="assets/generated/4ed40bfa871ec9d8/languages-dark.svg" width="495" alt="Top programming languages" />
   </picture>
   <br />
   <picture>
-    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/generated/30c84d9dd33799e3/contributions-dark-motion.svg" />
-    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/generated/30c84d9dd33799e3/contributions-light-motion.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/30c84d9dd33799e3/contributions-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="assets/generated/30c84d9dd33799e3/contributions-light.svg" />
-    <img src="assets/generated/30c84d9dd33799e3/contributions-dark.svg" width="495" alt="Contribution activity over the last 90 days" />
+    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: dark)" srcset="assets/generated/4ed40bfa871ec9d8/contributions-dark-motion.svg" />
+    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: light)" srcset="assets/generated/4ed40bfa871ec9d8/contributions-light-motion.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="assets/generated/4ed40bfa871ec9d8/contributions-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/generated/4ed40bfa871ec9d8/contributions-light.svg" />
+    <img src="assets/generated/4ed40bfa871ec9d8/contributions-dark.svg" width="495" alt="Contribution activity over the last 90 days" />
   </picture>
 </div>
