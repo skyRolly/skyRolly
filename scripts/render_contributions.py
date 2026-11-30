@@ -31,6 +31,46 @@ query($login: String!, $from: DateTime!, $to: DateTime!) {
 }
 """
 
+
+# Keep the final SVG readable without animation, including reduced-motion mode.
+_STATS_MOTION = ".metric { animation: metric-in .8s ease-out both; }\n@keyframes metric-in { from { opacity: .25; } to { opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .metric { animation: none !important; } }"
+_LANGUAGE_MOTION = ".data-reveal { transform-box: fill-box; transform-origin: left center; animation: data-reveal 1.2s ease-out both; }\n@keyframes data-reveal { from { transform: scaleX(.08); } to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .data-reveal { animation: none !important; } }"
+_CONTRIBUTION_MOTION = ".data-reveal { transform-box: fill-box; transform-origin: left center; animation: data-reveal 1.5s ease-out both; }\n@keyframes data-reveal { from { transform: scaleX(.08); } to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .data-reveal { animation: none !important; } }"
+
+
+def animated_svg(svg, kind):
+    if kind == "stats":
+        css = _STATS_MOTION
+        index = 0
+
+        def metric(match):
+            nonlocal index
+            delay = index * .08
+            index += 1
+            return f'<text class="metric" style="animation-delay:{delay:.2f}s" x="{match[1]}" y="{match[2]}" font-size="24"'
+
+        svg = re.sub(r'<text x="([^"]+)" y="([^"]+)" font-size="24"', metric, svg)
+    elif kind == "languages":
+        if 'id="bar"' not in svg:
+            return svg
+        css = _LANGUAGE_MOTION
+        svg = svg.replace('<g clip-path="url(#bar)">', '<g clip-path="url(#bar)"><g clip-path="url(#language-reveal)">')
+        svg = svg.replace('</clipPath></defs>', '</clipPath><clipPath id="language-reveal"><rect class="data-reveal" x="25" y="49" width="445" height="9"/></clipPath></defs>')
+        svg = svg.replace('</g>\n<circle', '</g></g>\n<circle', 1)
+    elif kind == "contributions":
+        css = _CONTRIBUTION_MOTION
+        svg = re.sub(
+            r'(<path d="M[^"]+?" fill="[^"]+" fill-opacity="\.21"/>\n<path d="M[^"]+?" fill="none"[^>]+/>)',
+            lambda match: '<defs><clipPath id="chart-reveal"><rect class="data-reveal" x="48" y="54" width="425" height="96"/></clipPath></defs>\n<g clip-path="url(#chart-reveal)">\n' + match[0] + '\n</g>',
+            svg,
+        )
+    else:
+        raise ValueError(f"Unknown card kind: {kind}")
+    svg = re.sub(r'(<svg[^>]*>)', lambda match: match[0] + "\n<style>\n" + css + "\n</style>", svg, count=1)
+    ET.fromstring(svg)
+    return svg
+
+
 def fetch_days():
     now = dt.datetime.now(dt.timezone.utc)
     start = now.date() - dt.timedelta(days=DAYS - 1)
@@ -101,7 +141,7 @@ def render(dates, counts, theme):
     parts.extend(['</g>', '</svg>'])
     svg = "\n".join(parts) + "\n"
     ET.fromstring(svg)
-    return svg
+    return animated_svg(svg, "contributions")
 
 
 def graphql(query, variables):
@@ -225,7 +265,7 @@ def render_stats(stats, stars, public_repos, theme):
         y = 72 + (i // 3) * 61
         parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{value:,}</text>')
         parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["muted"]}">{escape(label)}</text>')
-    return finish(parts)
+    return animated_svg(finish(parts), "stats")
 
 
 def render_languages(languages, colors, theme):
@@ -255,7 +295,7 @@ def render_languages(languages, colors, theme):
         y = 80 + (i // 3) * 26
         parts.append(f'<circle cx="{x+4}" cy="{y}" r="4" fill="{color}"/>')
         parts.append(f'<text x="{x+15}" y="{y+4}" font-size="11" fill="{c["text"]}">{escape(name)} {size/total:.1%}</text>')
-    return finish(parts)
+    return animated_svg(finish(parts), "languages")
 
 
 def versioned_readme(text, outputs):
