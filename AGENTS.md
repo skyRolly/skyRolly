@@ -49,7 +49,9 @@ scripts/render_contributions.py     # Fetches GitHub data and renders statistics
 - This is a Markdown/content repo. Use the Markdown tooling and prose
   conventions appropriate to a profile README rather than software engineering
   patterns. Keep dark/light assets in sync and retain the current and previous
-  statistics batches for cache compatibility.
+  statistics batches for cache compatibility. Keep SVG animation declarative,
+  opt in only under `prefers-reduced-motion: no-preference`, and retain the
+  complete static content when motion is reduced or unsupported.
 
 ## Working here
 

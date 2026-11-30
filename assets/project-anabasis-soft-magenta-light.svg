@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="245" height="115" viewBox="0 0 245 115" role="img" aria-labelledby="title desc">
 <style>
-.meter { transform-box: fill-box; transform-origin: center bottom; animation: meter-level 2.1s ease-in-out infinite; }
-@keyframes meter-level { 0%, 100% { transform: scaleY(1); } 30% { transform: scaleY(.52); } 68% { transform: scaleY(1.15); } }
-@media (prefers-reduced-motion: reduce) { .meter { animation: none !important; } }
+@media (prefers-reduced-motion: no-preference) {
+  .meter { transform-box: fill-box; transform-origin: center bottom; animation: meter-level 3.2s ease-in-out infinite; }
+  @keyframes meter-level { 0%, 100% { transform: scaleY(1); } 30% { transform: scaleY(.65); } 68% { transform: scaleY(1.12); } }
+}
 </style>
 <title id="title">Anabasis</title><desc id="desc">Adaptive loudness maximizer</desc>
 <rect x=".5" y=".5" width="244" height="114" rx="9" fill="#fcf6fa" stroke="#e6bed7"/>
