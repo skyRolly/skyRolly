@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="190" viewBox="0 0 495 190" role="img" aria-labelledby="title desc">
+<title id="title">Last 90 Days</title>
+<desc id="desc">1057 contributions from 2026-09-02 to 2026-11-30.</desc>
+<rect x="0.5" y="0.5" width="494" height="189" rx="9" fill="#fcf6fa" stroke="#e6bed7"/>
+<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
+<text x="25" y="34" font-size="18" font-weight="600" fill="#b01479">Last 90 Days</text>
+<text x="470" y="33" text-anchor="end" font-size="11" fill="#462039">1,057 contributions</text>
+<line x1="51" x2="470" y1="145.0" y2="145.0" stroke="#e6bed7" stroke-opacity=".45" stroke-dasharray="3 4"/>
+<text x="43" y="148.0" text-anchor="end" font-size="10" fill="#462039">0</text>
+<line x1="51" x2="470" y1="123.25" y2="123.25" stroke="#e6bed7" stroke-opacity=".45" stroke-dasharray="3 4"/>
+<text x="43" y="126.25" text-anchor="end" font-size="10" fill="#462039">30</text>
+<line x1="51" x2="470" y1="101.5" y2="101.5" stroke="#e6bed7" stroke-opacity=".45" stroke-dasharray="3 4"/>
+<text x="43" y="104.5" text-anchor="end" font-size="10" fill="#462039">60</text>
+<line x1="51" x2="470" y1="79.75" y2="79.75" stroke="#e6bed7" stroke-opacity=".45" stroke-dasharray="3 4"/>
+<text x="43" y="82.75" text-anchor="end" font-size="10" fill="#462039">90</text>
+<line x1="51" x2="470" y1="58.0" y2="58.0" stroke="#e6bed7" stroke-opacity=".45" stroke-dasharray="3 4"/>
+<text x="43" y="61.0" text-anchor="end" font-size="10" fill="#462039">120</text>
+<style>
+@media (prefers-reduced-motion: no-preference) {
+  .curve-reveal { animation: curve-reveal 1.6s ease-out both; }
+  .chart-area { animation: area-in .6s ease-out 1.2s both; }
+  @keyframes curve-reveal { from { width: 0px; } to { width: 423px; } }
+  @keyframes area-in { from { opacity: 0; } to { opacity: 1; } }
+}
+</style>
+<defs><clipPath id="curve-reveal"><rect class="curve-reveal" x="49" y="56" width="423" height="91"/></clipPath></defs>
+<g clip-path="url(#curve-reveal)">
+<path class="chart-area" d="M51.00 137.03 L55.71 139.93 L60.42 137.03 L65.12 137.03 L69.83 140.65 L74.54 135.57 L79.25 137.75 L83.96 141.38 L88.66 142.82 L93.37 141.38 L98.08 142.82 L102.79 142.82 L107.49 142.82 L112.20 144.28 L116.91 144.28 L121.62 142.82 L126.33 139.93 L131.03 139.20 L135.74 143.55 L140.45 143.55 L145.16 142.10 L149.87 145.00 L154.57 141.38 L159.28 144.28 L163.99 142.82 L168.70 137.75 L173.40 141.38 L178.11 144.28 L182.82 141.38 L187.53 145.00 L192.24 145.00 L196.94 145.00 L201.65 145.00 L206.36 145.00 L211.07 145.00 L215.78 145.00 L220.48 145.00 L225.19 145.00 L229.90 145.00 L234.61 145.00 L239.31 145.00 L244.02 145.00 L248.73 145.00 L253.44 145.00 L258.15 143.55 L262.85 144.28 L267.56 145.00 L272.27 145.00 L276.98 138.47 L281.69 87.00 L286.39 141.38 L291.10 113.10 L295.81 124.70 L300.52 143.55 L305.22 135.57 L309.93 137.75 L314.64 134.85 L319.35 137.75 L324.06 121.08 L328.76 128.32 L333.47 134.12 L338.18 138.47 L342.89 138.47 L347.60 110.20 L352.30 112.38 L357.01 120.35 L361.72 131.95 L366.43 142.10 L371.13 138.47 L375.84 141.38 L380.55 132.68 L385.26 142.10 L389.97 137.03 L394.67 115.28 L399.38 131.22 L404.09 136.30 L408.80 138.47 L413.51 133.40 L418.21 144.28 L422.92 144.28 L427.63 139.93 L432.34 111.65 L437.04 66.70 L441.75 101.50 L446.46 114.55 L451.17 144.28 L455.88 144.28 L460.58 130.50 L465.29 143.55 L470.00 130.50 L470 145 L51 145 Z" fill="#d0208c" fill-opacity=".21"/>
+<path d="M51.00 137.03 L55.71 139.93 L60.42 137.03 L65.12 137.03 L69.83 140.65 L74.54 135.57 L79.25 137.75 L83.96 141.38 L88.66 142.82 L93.37 141.38 L98.08 142.82 L102.79 142.82 L107.49 142.82 L112.20 144.28 L116.91 144.28 L121.62 142.82 L126.33 139.93 L131.03 139.20 L135.74 143.55 L140.45 143.55 L145.16 142.10 L149.87 145.00 L154.57 141.38 L159.28 144.28 L163.99 142.82 L168.70 137.75 L173.40 141.38 L178.11 144.28 L182.82 141.38 L187.53 145.00 L192.24 145.00 L196.94 145.00 L201.65 145.00 L206.36 145.00 L211.07 145.00 L215.78 145.00 L220.48 145.00 L225.19 145.00 L229.90 145.00 L234.61 145.00 L239.31 145.00 L244.02 145.00 L248.73 145.00 L253.44 145.00 L258.15 143.55 L262.85 144.28 L267.56 145.00 L272.27 145.00 L276.98 138.47 L281.69 87.00 L286.39 141.38 L291.10 113.10 L295.81 124.70 L300.52 143.55 L305.22 135.57 L309.93 137.75 L314.64 134.85 L319.35 137.75 L324.06 121.08 L328.76 128.32 L333.47 134.12 L338.18 138.47 L342.89 138.47 L347.60 110.20 L352.30 112.38 L357.01 120.35 L361.72 131.95 L366.43 142.10 L371.13 138.47 L375.84 141.38 L380.55 132.68 L385.26 142.10 L389.97 137.03 L394.67 115.28 L399.38 131.22 L404.09 136.30 L408.80 138.47 L413.51 133.40 L418.21 144.28 L422.92 144.28 L427.63 139.93 L432.34 111.65 L437.04 66.70 L441.75 101.50 L446.46 114.55 L451.17 144.28 L455.88 144.28 L460.58 130.50 L465.29 143.55 L470.00 130.50" fill="none" stroke="#d0208c" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+</g>
+<text x="51.00" y="166" font-size="11" text-anchor="start" fill="#462039">Sep 02</text>
+<text x="262.85" y="166" font-size="11" text-anchor="middle" fill="#462039">Oct 17</text>
+<text x="470.00" y="166" font-size="11" text-anchor="end" fill="#462039">Nov 30</text>
+</g>
+</svg>
