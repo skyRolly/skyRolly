@@ -1,188 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="175" viewBox="0 0 495 175" role="img" aria-labelledby="title desc">
-<title id="title">GitHub Stats</title><desc id="desc">Contributions · 1y: 1,443; Commits · 1y: 1,019; Pull requests · 1y: 372; Stars earned: 6; Commit repos · 1y: 7; Public repositories: 46</desc>
+<title id="title">GitHub Stats</title><desc id="desc">Contributions · 1y: 1,445; Commits · 1y: 1,021; Pull requests · 1y: 372; Stars earned: 6; Commit repos · 1y: 7; Public repositories: 46</desc>
 <rect x=".5" y=".5" width="494" height="174" rx="9" fill="#fcf6fa" stroke="#e6bed7"/>
 <g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
 <text x="25" y="32" font-size="18" font-weight="600" fill="#b01479">GitHub Stats</text>
-<style>
-@media (prefers-reduced-motion: no-preference) {
-  .count-frame { animation: count-frame 60ms steps(1, end) var(--delay) 1; }
-  .count-final { animation: count-final 1200ms steps(1, end) both; }
-  @keyframes count-frame { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes count-final { from { opacity: 0; } to { opacity: 1; } }
-}
-</style>
 <line x1="25" x2="470" y1="103" y2="103" stroke="#e6bed7" stroke-opacity=".5"/>
-<text class="count-final" x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,443</text>
+<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,445</text>
 <text x="25" y="89" font-size="11" fill="#85536f">Contributions · 1y</text>
-<text class="count-final" x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,019</text>
+<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,021</text>
 <text x="178" y="89" font-size="11" fill="#85536f">Commits · 1y</text>
-<text class="count-final" x="331" y="72" font-size="24" font-weight="600" fill="#462039">372</text>
+<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">372</text>
 <text x="331" y="89" font-size="11" fill="#85536f">Pull requests · 1y</text>
-<text class="count-final" x="25" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
+<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
 <text x="25" y="150" font-size="11" fill="#85536f">Stars earned</text>
-<text class="count-final" x="178" y="133" font-size="24" font-weight="600" fill="#462039">7</text>
+<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">7</text>
 <text x="178" y="150" font-size="11" fill="#85536f">Commit repos · 1y</text>
-<text class="count-final" x="331" y="133" font-size="24" font-weight="600" fill="#462039">46</text>
+<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">46</text>
 <text x="331" y="150" font-size="11" fill="#85536f">Public repositories</text>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:0ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">0</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">0</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">0</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">0</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">0</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">0</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:60ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">205</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">145</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">53</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">0</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">0</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:120ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">391</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">276</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">100</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">1</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">1</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">12</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:180ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">556</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">393</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">143</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">2</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">2</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">17</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:240ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">704</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">497</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">181</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">2</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">3</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">22</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:300ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">834</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">589</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">215</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">3</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">4</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">26</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:360ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">948</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">669</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">244</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">3</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">4</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">30</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:420ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,046</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">739</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">269</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">4</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">33</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:480ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,131</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">798</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">291</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">4</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">36</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:540ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,202</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">849</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">310</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">38</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:600ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,262</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">891</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">325</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">40</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:660ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,311</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">926</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">338</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">41</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:720ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,350</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">953</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">348</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">43</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:780ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,381</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">975</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">356</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">44</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:840ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,404</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">991</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">361</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">44</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:900ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,420</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,003</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">366</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">45</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:960ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,431</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,010</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">369</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">45</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:1020ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,438</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,015</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">370</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">45</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:1080ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,441</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,017</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">371</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">45</text>
-</g>
-<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:1140ms">
-<text x="25" y="72" font-size="24" font-weight="600" fill="#b01479">1,442</text>
-<text x="178" y="72" font-size="24" font-weight="600" fill="#462039">1,018</text>
-<text x="331" y="72" font-size="24" font-weight="600" fill="#462039">371</text>
-<text x="25" y="133" font-size="24" font-weight="600" fill="#462039">5</text>
-<text x="178" y="133" font-size="24" font-weight="600" fill="#462039">6</text>
-<text x="331" y="133" font-size="24" font-weight="600" fill="#462039">45</text>
-</g>
 </g>
 </svg>
