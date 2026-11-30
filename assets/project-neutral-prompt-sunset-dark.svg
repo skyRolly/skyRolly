@@ -2,10 +2,10 @@
 <title id="title">neutral-prompt</title><desc id="desc">Evidence-driven prompt design</desc>
 <rect x=".5" y=".5" width="244" height="114" rx="9" fill="#21102f" stroke="#754084"/>
 <defs><radialGradient id="ambient" cx=".10" cy=".03" r=".78"><stop stop-color="#ff78cb" stop-opacity=".14"/><stop offset="1" stop-color="#ff78cb" stop-opacity="0"/></radialGradient></defs><rect x="1" y="1" width="243" height="113" rx="8.5" fill="url(#ambient)" aria-hidden="true"/>
-<defs><linearGradient id="icon-gradient"><stop offset="0" stop-color="#b478f1"/><stop offset="1" stop-color="#ff78cb"/></linearGradient></defs><g transform="translate(17 10)" stroke="url(#icon-gradient)" stroke-width="1.3" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M0 12h9m0 0 10-10h12M9 12h22M9 12l10 10h12" opacity=".55"/><circle cx="9" cy="12" r="2.5" fill="#d0208c" stroke="none"/><circle cx="32" cy="2" r="2.1" fill="#d0208c" opacity=".82"/><circle cx="32" cy="12" r="2.1" fill="#d0208c" opacity=".82"/><circle cx="32" cy="22" r="2.1" fill="#d0208c" opacity=".82"/></g>
-<path d="M219 16h9v9m0-9-10 10" fill="none" stroke="#cbb2d0" stroke-width="1.3" stroke-linecap="round"/>
+<defs><linearGradient id="icon-gradient"><stop offset="0" stop-color="#b478f1"/><stop offset="1" stop-color="#ff78cb"/></linearGradient></defs><g transform="translate(190 59) scale(1.3)" stroke="url(#icon-gradient)" stroke-width="1.3" fill="none" stroke-linecap="round" aria-hidden="true"><path d="M0 12h9m0 0 10-10h12M9 12h22M9 12l10 10h12" opacity=".55"/><circle cx="9" cy="12" r="2.5" fill="#d0208c" stroke="none"/><circle cx="32" cy="2" r="2.1" fill="#d0208c" opacity=".82"/><circle cx="32" cy="12" r="2.1" fill="#d0208c" opacity=".82"/><circle cx="32" cy="22" r="2.1" fill="#d0208c" opacity=".82"/></g>
+<path d="M219 10h9v9m0-9-10 10" fill="none" stroke="#cbb2d0" stroke-width="1.3" opacity=".6" stroke-linecap="round"/>
 <g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
-<text x="17" y="55" font-size="16" font-weight="600" fill="#ff78cb">Neutral Prompt</text>
-<text x="17" y="75" font-size="11.5" fill="#fff1f5">Evidence-driven prompt design</text>
-<text x="17" y="102" font-size="9" letter-spacing=".7" fill="#cbb2d0">CODING AGENT SKILL</text>
+<text x="20" y="36" font-size="16" font-weight="600" fill="#ff78cb">Neutral Prompt</text>
+<text x="20" y="55" font-size="11.5" fill="#fff1f5">Evidence-driven prompt design</text>
+<text x="20" y="96" font-size="9" letter-spacing=".7" fill="#cbb2d0">CODING AGENT SKILL</text>
 </g></svg>

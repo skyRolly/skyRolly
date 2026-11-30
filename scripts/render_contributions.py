@@ -16,8 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DAYS = 90
 THEMES = {
-    "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#754084", muted="#cbb2d0"),
-    "light": dict(bg="#fcf6fa", text="#462039", title="#b01479", line="#d0208c", border="#e6bed7", muted="#85536f"),
+    "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#754084", muted="#cbb2d0", violet="#b478f1", coral="#ffab78"),
+    "light": dict(bg="#fcf6fa", text="#462039", title="#b01479", line="#d0208c", border="#e6bed7", muted="#85536f", violet="#a52a96", coral="#e86a70"),
 }
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -66,7 +66,7 @@ def render(dates, counts, theme, motion=False):
     if len(dates) != DAYS or len(counts) != DAYS:
         raise ValueError("Expected exactly 90 daily values")
     c = theme
-    left, right, top, bottom = 51, 470, 58, 145
+    left, right, top, bottom = 51, 470, 52, 167
     target = max(1, max(counts) * 1.08 / 4)
     power = 10 ** math.floor(math.log10(target))
     step = next(math.ceil(n * power) for n in (1, 2, 2.5, 3, 4, 5, 6, 7.5, 10) if n * power >= target)
@@ -76,29 +76,29 @@ def render(dates, counts, theme, motion=False):
     line = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in coords)
     area = line + f" L{right} {bottom} L{left} {bottom} Z"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="190" viewBox="0 0 495 190" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205" role="img" aria-labelledby="title desc">',
         '<title id="title">Last 90 Days</title>',
         f'<desc id="desc">{sum(counts)} contributions from {dates[0]} to {dates[-1]}.</desc>',
-        f'<rect x="0.5" y="0.5" width="494" height="189" rx="9" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+        f'<rect x="0.5" y="0.5" width="494" height="204" rx="9" fill="{c["bg"]}" stroke="{c["border"]}"/>',
         '<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">',
         f'<text x="25" y="34" font-size="18" font-weight="600" fill="{c["title"]}">Last 90 Days</text>',
-        f'<text x="470" y="33" text-anchor="end" font-size="11" fill="{c["text"]}">{sum(counts):,} contributions</text>',
+        f'<text x="470" y="33" text-anchor="end" font-size="14" font-weight="600" fill="{c["text"]}">{sum(counts):,} contributions</text>',
     ]
     for i in range(5):
         y = bottom - (bottom-top)*i/4
         parts.extend([
-            f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="{c["border"]}" stroke-opacity=".45" stroke-dasharray="3 4"/>',
-            f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["text"]}">{i*step}</text>',
+            f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="{c["border"]}" stroke-opacity=".32" stroke-dasharray="3 4"/>',
+            f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["muted"]}">{i*step}</text>',
         ])
     # The gradient and real data points are identical in both variants.
-    parts.append(f'<defs><linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{c["line"]}" stop-opacity=".28"/><stop offset="1" stop-color="{c["line"]}" stop-opacity=".025"/></linearGradient></defs>')
+    parts.append(f'<defs><linearGradient id="line-gradient" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{right}" y2="0"><stop stop-color="{c["violet"]}"/><stop offset=".55" stop-color="{c["line"]}"/><stop offset="1" stop-color="{c["coral"]}"/></linearGradient><linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{c["line"]}" stop-opacity=".30"/><stop offset="1" stop-color="{c["line"]}" stop-opacity=".025"/></linearGradient></defs>')
     if motion:
         rounded = [(round(x, 2), round(y, 2)) for x, y in coords]
         length = sum(math.hypot(b[0] - a[0], b[1] - a[1])
                      for a, b in zip(rounded, rounded[1:]))
         parts.extend([
             f'<path d="{area}" fill="url(#area-gradient)"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.67;1" calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1" dur="2.7s" fill="freeze"/></path>',
-            f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.3f} {length:.3f}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="{length:.3f}" to="0" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" fill="freeze"/></path>',
+            f'<path d="{line}" fill="none" stroke="url(#line-gradient)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.3f} {length:.3f}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="{length:.3f}" to="0" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" fill="freeze"/></path>',
             f'<defs><radialGradient id="trace-glow"><stop stop-color="{c["line"]}" stop-opacity=".55"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></radialGradient></defs>',
             '<g opacity="0" aria-hidden="true">',
             '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.8;1" dur="2.6s" fill="freeze"/>',
@@ -110,12 +110,12 @@ def render(dates, counts, theme, motion=False):
     else:
         parts.extend([
             f'<path d="{area}" fill="url(#area-gradient)"/>',
-            f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+            f'<path d="{line}" fill="none" stroke="url(#line-gradient)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>',
         ])
     for i, anchor in ((0, "start"), (45, "middle"), (89, "end")):
         x = coords[i][0]
         label = dates[i].strftime("%b %d")
-        parts.append(f'<text x="{x:.2f}" y="166" font-size="11" text-anchor="{anchor}" fill="{c["text"]}">{label}</text>')
+        parts.append(f'<text x="{x:.2f}" y="188" font-size="11" text-anchor="{anchor}" fill="{c["muted"]}">{label}</text>')
     parts.extend(['</g>', '</svg>'])
     svg = "\n".join(parts) + "\n"
     ET.fromstring(svg)
@@ -237,39 +237,55 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
     ]
     c = theme
     parts = frame("GitHub Stats", 175, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
-    parts.append(f'<line x1="25" x2="470" y1="103" y2="103" stroke="{c["border"]}" stroke-opacity=".5"/>')
-    # Roll individual decimal digits in clipped windows. The canonical final
-    # text is always present; SMIL temporarily swaps in the decorative wheels.
+    parts.append(f'<line x1="200" x2="200" y1="46" y2="150" stroke="{c["border"]}" stroke-opacity=".65"/>')
+    # Contributions is the lead metric; the other four occupy a compact 2x2
+    # grid, and public repositories remains a quiet supporting metric.
+    positions = [(25, 85, 39, 165), (221, 74, 23, 125), (353, 74, 23, 117),
+                 (221, 131, 23, 125), (353, 131, 23, 117), (25, 140, 11, 40)]
     for i, (label, value) in enumerate(metrics):
-        x = 25 + (i % 3) * 153
-        y = 72 + (i // 3) * 61
-        ink = c["title"] if i == 0 else c["text"]
+        x, y, nominal, available = positions[i]
+        ink = c["title"] if i == 0 else c["muted"] if i == 5 else c["text"]
         text = f"{value:,}"
+        units = sum(.30 if char == "," else .60 for char in text)
+        size = min(nominal, available / max(units, .6))
+        weight = 400 if i == 5 else 600
+        advance = 0.60 * size
+        comma_advance = 0.30 * size
+        pitch = 1.24 * size
+        positions_x = []
+        offset = 0.0
+        for char in text:
+            positions_x.append(x + offset)
+            offset += comma_advance if char == "," else advance
+        attrs = f'font-size="{size:.3f}" font-weight="{weight}" style="font-variant-numeric:tabular-nums" fill="{ink}"'
         hide = '<set attributeName="opacity" to="0" begin="0s" dur="2.2s"/>' if motion else ""
-        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{ink}">{text}{hide}</text>')
-        parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["muted"]}">{escape(label)}</text>')
+        # Explicit per-character x positions keep the animated and final
+        # typography aligned even when different system fonts are substituted.
+        x_list = " ".join(f"{p:.3f}" for p in positions_x)
+        parts.append(f'<text x="{x_list}" y="{y}" {attrs}>{text}{hide}</text>')
+        if i == 5:
+            parts.append(f'<text x="{x+offset+3:.3f}" y="{y}" font-size="11" fill="{c["muted"]}">public repositories</text>')
+        else:
+            label_y = y + (20 if i == 0 else 16)
+            label_size = 11 if i == 0 else 10
+            parts.append(f'<text x="{x}" y="{label_y}" font-size="{label_size}" fill="{c["muted"]}">{escape(label)}</text>')
         if not motion:
             continue
-        # Align each wheel to its final digit position; commas do not roll.
         parts.append('<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="0s" dur="2.2s"/>')
-        offset = 0.0
-        for j, char in enumerate(text):
-            pos = x + offset
+        for j, (char, pos) in enumerate(zip(text, positions_x)):
             if char == ",":
-                parts.append(f'<text x="{pos:.2f}" y="{y}" font-size="24" font-weight="600" fill="{ink}">,</text>')
-                offset += 6.7
+                parts.append(f'<text x="{pos:.3f}" y="{y}" {attrs}>,</text>')
                 continue
             digit = int(char)
             clip = f"wheel-{i}-{j}"
-            parts.append(f'<defs><clipPath id="{clip}"><rect x="{pos-1:.2f}" y="{y-24}" width="15.4" height="29"/></clipPath></defs>')
+            parts.append(f'<defs><clipPath id="{clip}"><rect x="{pos-size*.04:.3f}" y="{y-size:.3f}" width="{size*.68:.3f}" height="{pitch:.3f}"/></clipPath></defs>')
             parts.append(f'<g clip-path="url(#{clip})"><g>')
             if digit:
                 delay = min(440, i * 45 + j * 65)
-                parts.append(f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-digit*29}" begin="{delay}ms" dur="1500ms" calcMode="spline" keyTimes="0;1" keySplines=".18 .75 .25 1" fill="freeze"/>')
+                parts.append(f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-digit*pitch:.3f}" begin="{delay}ms" dur="1500ms" calcMode="spline" keyTimes="0;1" keySplines=".18 .75 .25 1" fill="freeze"/>')
             for k in range(digit + 1):
-                parts.append(f'<text x="{pos:.2f}" y="{y+k*29}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{ink}">{k}</text>')
+                parts.append(f'<text x="{pos:.3f}" y="{y+k*pitch:.3f}" {attrs}>{k}</text>')
             parts.append('</g></g>')
-            offset += 13.4
         parts.append('</g>')
     return finish(parts)
 
@@ -288,24 +304,33 @@ def render_languages(languages, colors, theme, motion=False):
     remainder = total - sum(size for _, size, _ in shown)
     if remainder:
         shown.append(("Others", remainder, "#8b8294"))
-    reveal = ('<clipPath id="bar-reveal"><rect x="25" y="49" width="445" height="9">'
+    reveal = ('<clipPath id="bar-reveal"><rect x="25" y="49" width="445" height="13">'
               '<animate attributeName="width" from="0" to="445" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>'
               '</rect></clipPath>') if motion else ""
-    parts.append(f'<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="9" rx="4.5"/></clipPath>{reveal}</defs>')
+    parts.append(f'<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="13" rx="6.5"/></clipPath>{reveal}</defs>')
     parts.append('<g clip-path="url(#bar)">')
     if motion:
         parts.append('<g clip-path="url(#bar-reveal)">')
     x = 25
-    for name, size, color in shown:
+    def tint(color, target, amount):
+        rgb = [int(color[i:i+2], 16) for i in (1, 3, 5)]
+        return "#" + "".join(f"{round(v+(target-v)*amount):02x}" for v in rgb)
+
+    for i, (name, size, color) in enumerate(shown):
         width = 445 * size / total
-        parts.append(f'<rect x="{x:.5f}" y="49" width="{width:.5f}" height="9" fill="{color}"/>')
+        # Keep GitHub's language hue and legend swatch, with a subtle
+        # darker-to-lighter gradient inside each exact-width segment.
+        start = tint(color, 0, .12)
+        end = tint(color, 255, .24 if c["bg"] == THEMES["dark"]["bg"] else .16)
+        parts.append(f'<defs><linearGradient id="language-{i}"><stop stop-color="{start}"/><stop offset="1" stop-color="{end}"/></linearGradient></defs>')
+        parts.append(f'<rect x="{x:.5f}" y="49" width="{width:.5f}" height="13" fill="url(#language-{i})"/>')
         x += width
     if motion:
         parts.append('</g>')
         # The reveal and its leading highlight share exactly the same timing.
         parts.extend([
             '<defs><linearGradient id="bar-glint"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".65"/></linearGradient></defs>',
-            '<rect x="11" y="49" width="14" height="9" fill="url(#bar-glint)" opacity="0" aria-hidden="true">',
+            '<rect x="11" y="49" width="14" height="13" fill="url(#bar-glint)" opacity="0" aria-hidden="true">',
             '<animate attributeName="x" from="11" to="456" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>',
             '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.78;1" dur="1.8s" fill="freeze"/>',
             '</rect>',

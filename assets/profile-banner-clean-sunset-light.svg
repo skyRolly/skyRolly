@@ -25,8 +25,8 @@
     <path d="M16 89.37 L21.92 86.91 L27.85 83.81 L33.77 80.26 L39.69 76.44 L45.62 72.55 L51.54 68.78 L57.46 65.28 L63.38 62.19 L69.31 59.59 L75.23 57.57 L81.15 56.13 L87.08 55.29 L93 55.02 L98.92 55.27 L104.85 55.98 L110.77 57.08 L116.69 58.51 L122.62 60.2 L128.54 62.08 L134.46 64.11 L140.38 66.23 L146.31 68.4 L152.23 70.57 L158.15 72.7 L164.08 74.74 L170 76.62 L175.92 78.29 L181.85 79.67 L187.77 80.69 L193.69 81.28 L199.62 81.37 L205.54 80.89 L211.46 79.8 L217.38 78.09 L223.31 75.77 L229.23 72.88 L235.15 69.51 L241.08 65.78 L247 61.83 L252.92 57.84 L258.85 54.01 L264.77 50.54 L270.69 47.62 L276.62 45.44 L282.54 44.14 L288.46 43.84 L294.38 44.6 L300.31 46.43 L306.23 49.27 L312.15 53.03 L318.08 57.53 L324 62.57 L329.92 67.92 L335.85 73.32 L341.77 78.51 L347.69 83.23 L353.62 87.26 L359.54 90.42 L365.46 92.56 L371.38 93.61 L377.31 93.53 L383.23 92.37 L389.15 90.22 L395.08 87.22 L401 83.55 L406.92 79.41 L412.85 75.03 L418.77 70.63 L424.69 66.41 L430.62 62.55 L436.54 59.21 L442.46 56.5 L448.38 54.48 L454.31 53.19 L460.23 52.63 L466.15 52.74 L472.08 53.46 L478 54.7" stroke-width="1.15" opacity="0.42"></path>
   </g>
   <g text-anchor="middle" font-family="system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif">
-    <text x="247.5" y="54" fill="#fff9f7" font-size="38" font-weight="700" letter-spacing=".4">skyRolly</text>
-    <text x="247.5" y="79" fill="#fff5f7" font-size="13" font-weight="600">Audio Engineering · Software Development</text>
-    <text x="247.5" y="100" fill="#fff5f7" font-size="11.5" font-weight="400" letter-spacing=".35">Mixing &amp; Mastering · Audio DSP · C++ / JUCE</text>
+    <text x="247.5" y="55" fill="#fff9f7" font-size="40" font-weight="700" letter-spacing=".8">skyRolly</text>
+    <text x="247.5" y="81" fill="#fff5f7" font-size="13" font-weight="600">Audio Engineering · Software Development</text>
+    <text x="247.5" y="105" fill="#fff5f7" opacity=".83" font-size="11.5" font-weight="400" letter-spacing=".35">Mixing &amp; Mastering · Audio DSP · C++ / JUCE</text>
   </g>
 </svg>
