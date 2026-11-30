@@ -91,12 +91,13 @@ def render(dates, counts, theme, motion=False):
             f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["text"]}">{i*step}</text>',
         ])
     if motion:
+        # Draw along the real polyline, preserving every data point and axis.
+        rounded = [(round(x, 2), round(y, 2)) for x, y in coords]
+        length = sum(math.hypot(b[0] - a[0], b[1] - a[1])
+                     for a, b in zip(rounded, rounded[1:])) + 2
         parts.extend([
-            f'<defs><clipPath id="curve-reveal"><rect x="{left-2}" y="{top-2}" width="{right-left+4}" height="{bottom-top+4}"><animate attributeName="width" from="0" to="{right-left+4}" dur="2.4s" fill="freeze"/></rect></clipPath></defs>',
-            '<g clip-path="url(#curve-reveal)">',
-            f'<path d="{area}" fill="{c["line"]}" fill-opacity=".21"><animate attributeName="opacity" from="0" to="1" begin="1.8s" dur=".6s" fill="freeze"/><set attributeName="opacity" to="0" begin="0s" dur="1.8s"/></path>',
-            f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
-            '</g>',
+            f'<path d="{area}" fill="{c["line"]}" fill-opacity=".21"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.74;1" calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1" dur="2.7s" fill="freeze"/></path>',
+            f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.3f} {length:.3f}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="{length:.3f}" to="0" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" fill="freeze"/></path>',
         ])
     else:
         parts.extend([
@@ -233,19 +234,22 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
         x = 25 + (i % 3) * 153
         y = 72 + (i // 3) * 61
         hide = '<set attributeName="opacity" to="0" begin="0s" dur="2.4s"/>' if motion else ""
-        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{value:,}{hide}</text>')
+        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{c["title"] if i == 0 else c["text"]}">{value:,}{hide}</text>')
         parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["muted"]}">{escape(label)}</text>')
     # SMIL displays exactly one frame at a time; without animation the final
     # real values remain visible. Reduced-motion readers select the static SVG.
     if motion:
-        for index in range(24):
-            progress = 1 - (1 - index / 24) ** 3
-            parts.append(f'<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="{index/10:.1f}s" dur=".1s"/>')
+        for index in range(36):
+            t = index / 36
+            progress = t * t * (3 - 2 * t)
+            begin = round(index * 2400 / 36)
+            end = round((index + 1) * 2400 / 36)
+            parts.append(f'<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="{begin}ms" dur="{end-begin}ms"/>')
             for i, (_, value) in enumerate(metrics):
                 x = 25 + (i % 3) * 153
                 y = 72 + (i // 3) * 61
                 intermediate = min(value, int(value * progress))
-                parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{intermediate:,}</text>')
+                parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{c["title"] if i == 0 else c["text"]}">{intermediate:,}</text>')
             parts.append('</g>')
     return finish(parts)
 
@@ -264,14 +268,20 @@ def render_languages(languages, colors, theme, motion=False):
     remainder = total - sum(size for _, size, _ in shown)
     if remainder:
         shown.append(("Others", remainder, "#8b8294"))
-    reveal = '<animate attributeName="width" from="0" to="445" dur="2.4s" fill="freeze"/>' if motion else ""
-    parts.append(f'<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="9" rx="4.5">{reveal}</rect></clipPath></defs>')
+    reveal = ('<clipPath id="bar-reveal"><rect x="25" y="49" width="445" height="9">'
+              '<animate attributeName="width" from="0" to="445" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>'
+              '</rect></clipPath>') if motion else ""
+    parts.append(f'<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="9" rx="4.5"/></clipPath>{reveal}</defs>')
     parts.append('<g clip-path="url(#bar)">')
+    if motion:
+        parts.append('<g clip-path="url(#bar-reveal)">')
     x = 25
     for name, size, color in shown:
         width = 445 * size / total
         parts.append(f'<rect x="{x:.5f}" y="49" width="{width:.5f}" height="9" fill="{color}"/>')
         x += width
+    if motion:
+        parts.append('</g>')
     parts.append('</g>')
     for i, (name, size, color) in enumerate(shown):
         x = 25 + (i % 3) * 153

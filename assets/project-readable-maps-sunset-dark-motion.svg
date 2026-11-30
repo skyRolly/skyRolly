@@ -11,7 +11,7 @@
     <path d="m2 13 3 1.5v3L2 16zm5 5 3 1.5v3L7 21z" fill="#b68155"/>
     <path d="m4 4 3-1.5 3 1.5-3 1.5zm9 2 3-1.5L19 6l-3 1.5z" fill="#a4d774" opacity=".85"/>
   </g>
-  <g transform="translate(15 12)"><g transform="rotate(-8 8 8)"><animateTransform attributeName="transform" type="rotate" values="-8 8 8;7 8 8;-8 8 8" dur="4.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"/>
+  <g transform="translate(15 12)"><animateTransform attributeName="transform" type="translate" values="15 12;15 12;15 11.3;15 12;15 12" dur="5.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.2;.5;.85;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/><g transform="rotate(-8 8 8)"><animateTransform attributeName="transform" type="rotate" values="-8 8 8;-8 8 8;0 8 8;-8 8 8;-8 8 8" dur="5.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.2;.5;.85;1" keySplines=".42 0 .58 1;.42 0 .58 1;.42 0 .58 1;.42 0 .58 1"/>
     <rect x="0" y="0" width="16" height="15" rx="1.2" fill="#ead8ae" stroke="#8e6849" stroke-width=".9"/>
     <path d="M1.8 2h4.5v3.5h3.5V9h4.4v4.2H6v-3H1.8z" fill="#83ae61"/>
     <path d="M9 1.5v4.6h4.2v3.1" fill="none" stroke="#75a8ca" stroke-width="1.8"/>
