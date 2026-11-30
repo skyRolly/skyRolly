@@ -90,18 +90,26 @@ def render(dates, counts, theme, motion=False):
             f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="{c["border"]}" stroke-opacity=".45" stroke-dasharray="3 4"/>',
             f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["text"]}">{i*step}</text>',
         ])
+    # The gradient and real data points are identical in both variants.
+    parts.append(f'<defs><linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{c["line"]}" stop-opacity=".28"/><stop offset="1" stop-color="{c["line"]}" stop-opacity=".025"/></linearGradient></defs>')
     if motion:
-        # Draw along the real polyline, preserving every data point and axis.
         rounded = [(round(x, 2), round(y, 2)) for x, y in coords]
         length = sum(math.hypot(b[0] - a[0], b[1] - a[1])
-                     for a, b in zip(rounded, rounded[1:])) + 2
+                     for a, b in zip(rounded, rounded[1:]))
         parts.extend([
-            f'<path d="{area}" fill="{c["line"]}" fill-opacity=".21"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.74;1" calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1" dur="2.7s" fill="freeze"/></path>',
+            f'<path d="{area}" fill="url(#area-gradient)"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.67;1" calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1" dur="2.7s" fill="freeze"/></path>',
             f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.3f} {length:.3f}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="{length:.3f}" to="0" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" fill="freeze"/></path>',
+            f'<defs><radialGradient id="trace-glow"><stop stop-color="{c["line"]}" stop-opacity=".55"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></radialGradient></defs>',
+            '<g opacity="0" aria-hidden="true">',
+            '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.08;.8;1" dur="2.6s" fill="freeze"/>',
+            f'<animateMotion path="{line}" dur="2.2s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".42 0 .58 1" fill="freeze"/>',
+            '<circle r="7" fill="url(#trace-glow)"/>',
+            f'<circle r="2.4" fill="{c["text"]}" stroke="{c["line"]}" stroke-width=".6"/>',
+            '</g>',
         ])
     else:
         parts.extend([
-            f'<path d="{area}" fill="{c["line"]}" fill-opacity=".21"/>',
+            f'<path d="{area}" fill="url(#area-gradient)"/>',
             f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
         ])
     for i, anchor in ((0, "start"), (45, "middle"), (89, "end")):
@@ -230,27 +238,39 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
     c = theme
     parts = frame("GitHub Stats", 175, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
     parts.append(f'<line x1="25" x2="470" y1="103" y2="103" stroke="{c["border"]}" stroke-opacity=".5"/>')
+    # Roll individual decimal digits in clipped windows. The canonical final
+    # text is always present; SMIL temporarily swaps in the decorative wheels.
     for i, (label, value) in enumerate(metrics):
         x = 25 + (i % 3) * 153
         y = 72 + (i // 3) * 61
-        hide = '<set attributeName="opacity" to="0" begin="0s" dur="2.4s"/>' if motion else ""
-        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{c["title"] if i == 0 else c["text"]}">{value:,}{hide}</text>')
+        ink = c["title"] if i == 0 else c["text"]
+        text = f"{value:,}"
+        hide = '<set attributeName="opacity" to="0" begin="0s" dur="2.2s"/>' if motion else ""
+        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{ink}">{text}{hide}</text>')
         parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["muted"]}">{escape(label)}</text>')
-    # SMIL displays exactly one frame at a time; without animation the final
-    # real values remain visible. Reduced-motion readers select the static SVG.
-    if motion:
-        for index in range(36):
-            t = index / 36
-            progress = t * t * (3 - 2 * t)
-            begin = round(index * 2400 / 36)
-            end = round((index + 1) * 2400 / 36)
-            parts.append(f'<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="{begin}ms" dur="{end-begin}ms"/>')
-            for i, (_, value) in enumerate(metrics):
-                x = 25 + (i % 3) * 153
-                y = 72 + (i // 3) * 61
-                intermediate = min(value, int(value * progress))
-                parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{c["title"] if i == 0 else c["text"]}">{intermediate:,}</text>')
-            parts.append('</g>')
+        if not motion:
+            continue
+        # Align each wheel to its final digit position; commas do not roll.
+        parts.append('<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="0s" dur="2.2s"/>')
+        offset = 0.0
+        for j, char in enumerate(text):
+            pos = x + offset
+            if char == ",":
+                parts.append(f'<text x="{pos:.2f}" y="{y}" font-size="24" font-weight="600" fill="{ink}">,</text>')
+                offset += 6.7
+                continue
+            digit = int(char)
+            clip = f"wheel-{i}-{j}"
+            parts.append(f'<defs><clipPath id="{clip}"><rect x="{pos-1:.2f}" y="{y-24}" width="15.4" height="29"/></clipPath></defs>')
+            parts.append(f'<g clip-path="url(#{clip})"><g>')
+            if digit:
+                delay = min(440, i * 45 + j * 65)
+                parts.append(f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-digit*29}" begin="{delay}ms" dur="1500ms" calcMode="spline" keyTimes="0;1" keySplines=".18 .75 .25 1" fill="freeze"/>')
+            for k in range(digit + 1):
+                parts.append(f'<text x="{pos:.2f}" y="{y+k*29}" font-size="24" font-weight="600" style="font-variant-numeric:tabular-nums" fill="{ink}">{k}</text>')
+            parts.append('</g></g>')
+            offset += 13.4
+        parts.append('</g>')
     return finish(parts)
 
 
@@ -282,6 +302,14 @@ def render_languages(languages, colors, theme, motion=False):
         x += width
     if motion:
         parts.append('</g>')
+        # The reveal and its leading highlight share exactly the same timing.
+        parts.extend([
+            '<defs><linearGradient id="bar-glint"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".65"/></linearGradient></defs>',
+            '<rect x="11" y="49" width="14" height="9" fill="url(#bar-glint)" opacity="0" aria-hidden="true">',
+            '<animate attributeName="x" from="11" to="456" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>',
+            '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.78;1" dur="1.8s" fill="freeze"/>',
+            '</rect>',
+        ])
     parts.append('</g>')
     for i, (name, size, color) in enumerate(shown):
         x = 25 + (i % 3) * 153

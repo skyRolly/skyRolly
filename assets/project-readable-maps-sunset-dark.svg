@@ -1,6 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="245" height="115" viewBox="0 0 245 115" role="img" aria-labelledby="title desc">
 <title id="title">Third Person Readable Maps</title><desc id="desc">Live maps in third-person view</desc>
 <rect x=".5" y=".5" width="244" height="114" rx="9" fill="#21102f" stroke="#754084"/>
+<defs><radialGradient id="ambient" cx=".10" cy=".03" r=".78"><stop stop-color="#ff78cb" stop-opacity=".14"/><stop offset="1" stop-color="#ff78cb" stop-opacity="0"/></radialGradient></defs><rect x="1" y="1" width="243" height="113" rx="8.5" fill="url(#ambient)" aria-hidden="true"/>
 <g transform="translate(17 10)" stroke-linejoin="round">
   <g>
     <path d="m12 0 12 6-12 6L0 6z" fill="#89c45d"/>
