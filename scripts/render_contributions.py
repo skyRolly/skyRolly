@@ -62,7 +62,7 @@ def fetch_days():
     return dates, counts
 
 
-def render(dates, counts, theme):
+def render(dates, counts, theme, motion=False):
     if len(dates) != DAYS or len(counts) != DAYS:
         raise ValueError("Expected exactly 90 daily values")
     c = theme
@@ -90,21 +90,19 @@ def render(dates, counts, theme):
             f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="{c["border"]}" stroke-opacity=".45" stroke-dasharray="3 4"/>',
             f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["text"]}">{i*step}</text>',
         ])
-    parts.extend([
-        """<style>
-@media (prefers-reduced-motion: no-preference) {
-  .curve-reveal { animation: curve-reveal 1.6s ease-out both; }
-  .chart-area { animation: area-in .6s ease-out 1.2s both; }
-  @keyframes curve-reveal { from { width: 0px; } to { width: 423px; } }
-  @keyframes area-in { from { opacity: 0; } to { opacity: 1; } }
-}
-</style>""",
-        f'<defs><clipPath id="curve-reveal"><rect class="curve-reveal" x="{left-2}" y="{top-2}" width="{right-left+4}" height="{bottom-top+4}"/></clipPath></defs>',
-        '<g clip-path="url(#curve-reveal)">',
-        f'<path class="chart-area" d="{area}" fill="{c["line"]}" fill-opacity=".21"/>',
-        f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
-        '</g>',
-    ])
+    if motion:
+        parts.extend([
+            f'<defs><clipPath id="curve-reveal"><rect x="{left-2}" y="{top-2}" width="{right-left+4}" height="{bottom-top+4}"><animate attributeName="width" from="0" to="{right-left+4}" dur="2.4s" fill="freeze"/></rect></clipPath></defs>',
+            '<g clip-path="url(#curve-reveal)">',
+            f'<path d="{area}" fill="{c["line"]}" fill-opacity=".21"><animate attributeName="opacity" from="0" to="1" begin="1.8s" dur=".6s" fill="freeze"/><set attributeName="opacity" to="0" begin="0s" dur="1.8s"/></path>',
+            f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+            '</g>',
+        ])
+    else:
+        parts.extend([
+            f'<path d="{area}" fill="{c["line"]}" fill-opacity=".21"/>',
+            f'<path d="{line}" fill="none" stroke="{c["line"]}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>',
+        ])
     for i, anchor in ((0, "start"), (45, "middle"), (89, "end")):
         x = coords[i][0]
         label = dates[i].strftime("%b %d")
@@ -219,7 +217,7 @@ def finish(parts):
     return svg
 
 
-def render_stats(stats, stars, public_repos, theme):
+def render_stats(stats, stars, public_repos, theme, motion=False):
     metrics = [
         ("Contributions · 1y", stats["contributionCalendar"]["totalContributions"]),
         ("Commits · 1y", stats["totalCommitContributions"]),
@@ -230,35 +228,29 @@ def render_stats(stats, stars, public_repos, theme):
     ]
     c = theme
     parts = frame("GitHub Stats", 175, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
-    parts.append("""<style>
-@media (prefers-reduced-motion: no-preference) {
-  .count-frame { animation: count-frame 60ms steps(1, end) var(--delay) 1; }
-  .count-final { animation: count-final 1200ms steps(1, end) both; }
-  @keyframes count-frame { from { opacity: 1; } to { opacity: 0; } }
-  @keyframes count-final { from { opacity: 0; } to { opacity: 1; } }
-}
-</style>""")
     parts.append(f'<line x1="25" x2="470" y1="103" y2="103" stroke="{c["border"]}" stroke-opacity=".5"/>')
     for i, (label, value) in enumerate(metrics):
         x = 25 + (i % 3) * 153
         y = 72 + (i // 3) * 61
-        parts.append(f'<text class="count-final" x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{value:,}</text>')
+        hide = '<set attributeName="opacity" to="0" begin="0s" dur="2.4s"/>' if motion else ""
+        parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{value:,}{hide}</text>')
         parts.append(f'<text x="{x}" y="{y+17}" font-size="11" fill="{c["muted"]}">{escape(label)}</text>')
-    # Discrete, pre-rendered integer frames; the real final numbers remain the
-    # default when animation is unavailable or reduced motion is requested.
-    for index in range(20):
-        progress = 1 - (1 - index / 20) ** 3
-        parts.append(f'<g class="count-frame" opacity="0" aria-hidden="true" style="--delay:{index * 60}ms">')
-        for i, (_, value) in enumerate(metrics):
-            x = 25 + (i % 3) * 153
-            y = 72 + (i // 3) * 61
-            intermediate = min(value, int(value * progress))
-            parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{intermediate:,}</text>')
-        parts.append('</g>')
+    # SMIL displays exactly one frame at a time; without animation the final
+    # real values remain visible. Reduced-motion readers select the static SVG.
+    if motion:
+        for index in range(24):
+            progress = 1 - (1 - index / 24) ** 3
+            parts.append(f'<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="{index/10:.1f}s" dur=".1s"/>')
+            for i, (_, value) in enumerate(metrics):
+                x = 25 + (i % 3) * 153
+                y = 72 + (i // 3) * 61
+                intermediate = min(value, int(value * progress))
+                parts.append(f'<text x="{x}" y="{y}" font-size="24" font-weight="600" fill="{c["title"] if i == 0 else c["text"]}">{intermediate:,}</text>')
+            parts.append('</g>')
     return finish(parts)
 
 
-def render_languages(languages, colors, theme):
+def render_languages(languages, colors, theme, motion=False):
     c = theme
     total = sum(languages.values())
     parts = frame("Top Languages", 135, c, "Language byte shares in owned public non-fork repositories, excluding the profile repository.")
@@ -272,20 +264,15 @@ def render_languages(languages, colors, theme):
     remainder = total - sum(size for _, size, _ in shown)
     if remainder:
         shown.append(("Others", remainder, "#8b8294"))
-    parts.append("""<style>
-@media (prefers-reduced-motion: no-preference) {
-  .bar-reveal { animation: bar-reveal 1.2s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes bar-reveal { from { width: 0px; } to { width: 445px; } }
-}
-</style>""")
-    parts.append('<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="9" rx="4.5"/></clipPath><clipPath id="bar-reveal"><rect class="bar-reveal" x="25" y="49" width="445" height="9"/></clipPath></defs>')
-    parts.append('<g clip-path="url(#bar)"><g clip-path="url(#bar-reveal)">')
+    reveal = '<animate attributeName="width" from="0" to="445" dur="2.4s" fill="freeze"/>' if motion else ""
+    parts.append(f'<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="9" rx="4.5">{reveal}</rect></clipPath></defs>')
+    parts.append('<g clip-path="url(#bar)">')
     x = 25
     for name, size, color in shown:
         width = 445 * size / total
         parts.append(f'<rect x="{x:.5f}" y="49" width="{width:.5f}" height="9" fill="{color}"/>')
         x += width
-    parts.append('</g></g>')
+    parts.append('</g>')
     for i, (name, size, color) in enumerate(shown):
         x = 25 + (i % 3) * 153
         y = 80 + (i // 3) * 26
@@ -295,14 +282,29 @@ def render_languages(languages, colors, theme):
 
 
 def versioned_readme(text, outputs):
-    # One content digest for all six cards, so a README never mixes batches.
+    # One content digest for all twelve variants, so a README never mixes batches.
     digest = hashlib.sha256()
     for name, svg in sorted(outputs.items()):
         digest.update(name.encode("utf-8") + b"\x00" + svg.encode("utf-8") + b"\x00")
     version = digest.hexdigest()[:16]
-    pattern = r'assets/(?:generated/[0-9a-f]{16}/)?((?:stats|languages|contributions)-(?:dark|light))\.svg(?=")'
+    # Add motion sources only when migrating an older README. Static sources
+    # follow them, so unknown/reduced-motion settings always get static images.
+    def add_motion_sources(match):
+        block = match.group(0)
+        if "-motion.svg" in block:
+            return block
+        sources = re.findall(r'<source media="\(prefers-color-scheme: (dark|light)\)" srcset="([^"]+)" />', block)
+        if len(sources) != 2:
+            raise RuntimeError("Unexpected statistics picture sources")
+        extra = "\n".join(
+            f'    <source media="(prefers-reduced-motion: no-preference) and (prefers-color-scheme: {mode})" srcset="{path[:-4]}-motion.svg" />'
+            for mode, path in sources
+        )
+        return block.replace("<picture>", "<picture>\n" + extra, 1)
+    text = re.sub(r'<picture>(?:(?!</picture>)[\s\S])*?assets/(?:generated/[0-9a-f]{16}/)?(?:stats|languages|contributions)-(?:dark|light)(?:-motion)?\.svg(?:(?!</picture>)[\s\S])*?</picture>', add_motion_sources, text)
+    pattern = r'assets/(?:generated/[0-9a-f]{16}/)?((?:stats|languages|contributions)-(?:dark|light)(?:-motion)?)\.svg(?=")'
     updated, count = re.subn(pattern, lambda m: f"assets/generated/{version}/{m.group(1)}.svg", text)
-    if count != 9:
+    if count != 15:
         raise RuntimeError("Unexpected statistics card markup; refusing to rewrite README")
     return updated, version
 
@@ -313,9 +315,11 @@ def main():
     stars, languages, colors, public_repos = fetch_repos()
     outputs = {}
     for mode, theme in THEMES.items():
-        outputs[f"contributions-{mode}"] = render(dates, counts, theme)
-        outputs[f"stats-{mode}"] = render_stats(stats, stars, public_repos, theme)
-        outputs[f"languages-{mode}"] = render_languages(languages, colors, theme)
+        for motion in (False, True):
+            suffix = f"{mode}-motion" if motion else mode
+            outputs[f"contributions-{suffix}"] = render(dates, counts, theme, motion)
+            outputs[f"stats-{suffix}"] = render_stats(stats, stars, public_repos, theme, motion)
+            outputs[f"languages-{suffix}"] = render_languages(languages, colors, theme, motion)
     readme = ROOT / "README.md"
     original = readme.read_text(encoding="utf-8")
     updated, version = versioned_readme(original, outputs)
@@ -324,7 +328,8 @@ def main():
     destination.mkdir(parents=True, exist_ok=True)
     for name, svg in outputs.items():
         # Preserve stable asset paths for existing direct links.
-        (ROOT / "assets" / f"{name}.svg").write_text(svg, encoding="utf-8")
+        if not name.endswith("-motion"):
+            (ROOT / "assets" / f"{name}.svg").write_text(svg, encoding="utf-8")
         (destination / f"{name}.svg").write_text(svg, encoding="utf-8")
     if updated != original:
         # Keep the prior batch as well for visitors with a cached README.

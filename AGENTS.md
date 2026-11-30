@@ -36,7 +36,7 @@ scripts/render_contributions.py     # Fetches GitHub data and renders statistics
 - **Profile statistics**: `update-contributions.yml` runs daily at 07:23 UTC,
   on manual dispatch, and on changes to the workflow or rendering script on
   `main`. It uses the GitHub GraphQL API and the built-in workflow token to
-  regenerate six dark/light statistics SVGs and update the README image references.
+  regenerate twelve static/animated dark/light statistics SVGs and update the README image references.
 
 
 ## Conventions
@@ -50,8 +50,9 @@ scripts/render_contributions.py     # Fetches GitHub data and renders statistics
   conventions appropriate to a profile README rather than software engineering
   patterns. Keep dark/light assets in sync and retain the current and previous
   statistics batches for cache compatibility. Keep SVG animation declarative,
-  opt in only under `prefers-reduced-motion: no-preference`, and retain the
-  complete static content when motion is reduced or unsupported.
+  use SMIL for image-mode animation, and select animated variants in README
+  picture sources only under `prefers-reduced-motion: no-preference`. Static
+  variants are the fallback; do not rely on media queries inside SVG images.
 
 ## Working here
 

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="245" height="115" viewBox="0 0 245 115" role="img" aria-labelledby="title desc">
+<title id="title">neutral-prompt</title><desc id="desc">Evidence-driven prompt design</desc>
+<rect x=".5" y=".5" width="244" height="114" rx="9" fill="#21102f" stroke="#754084"/>
+<defs><linearGradient id="icon-gradient" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b478f1"/><stop offset="1" stop-color="#ff78cb"/></linearGradient></defs><g transform="translate(17 11) scale(1.08)" stroke="url(#icon-gradient)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M16 2H4a3 3 0 0 0-3 3v15a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V11M6 10h13M6 16h9m3 0h2"/><g transform="translate(22 6)"><g><animateTransform attributeName="transform" type="scale" values="1;.72;1" dur="3.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".42 0 .58 1;.42 0 .58 1"/><g transform="translate(-22 -6)"><path d="M22 0q.8 5.2 5 6-4.2.8-5 6-.8-5.2-5-6 4.2-.8 5-6z" fill="#ff78cb" stroke="none"/></g></g></g></g>
+<path d="M219 16h9v9m0-9-10 10" fill="none" stroke="#cbb2d0" stroke-width="1.3" stroke-linecap="round"/>
+<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
+<text x="17" y="55" font-size="16" font-weight="600" fill="#ff78cb">Neutral Prompt</text>
+<text x="17" y="75" font-size="11.5" fill="#fff1f5">Evidence-driven prompt design</text>
+<text x="17" y="102" font-size="9" letter-spacing=".7" fill="#cbb2d0">CODING AGENT SKILL</text>
+</g></svg>
