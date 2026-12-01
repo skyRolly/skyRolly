@@ -19,8 +19,8 @@ site built from the repository's Markdown.
 README.md                          # Profile README — shown on the GitHub profile page
 AGENTS.md                          # Repository maintenance guidance
 CLAUDE.md                          # Imports AGENTS.md
-assets/                            # Banner, project cards, and statistics SVGs
-assets/generated/                  # Versioned statistics SVGs
+assets/                            # Banner, project cards, and section headings
+assets/generated/                  # Current and previous statistics SVG batches
 scripts/render_contributions.py     # Fetches GitHub data and renders statistics SVGs
 .github/workflows/update-contributions.yml # Automated statistics updates
 ```

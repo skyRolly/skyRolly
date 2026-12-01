@@ -396,9 +396,6 @@ def main():
     destination = generated / version
     destination.mkdir(parents=True, exist_ok=True)
     for name, svg in outputs.items():
-        # Preserve stable asset paths for existing direct links.
-        if not name.endswith("-motion"):
-            (ROOT / "assets" / f"{name}.svg").write_text(svg, encoding="utf-8")
         (destination / f"{name}.svg").write_text(svg, encoding="utf-8")
     if updated != original:
         # Keep the prior batch as well for visitors with a cached README.
