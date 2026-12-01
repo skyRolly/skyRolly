@@ -16,8 +16,8 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parents[1]
 DAYS = 90
 THEMES = {
-    "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#754084", muted="#cbb2d0", violet="#b478f1", coral="#ffab78"),
-    "light": dict(bg="#fcf6fa", text="#462039", title="#b01479", line="#d0208c", border="#e6bed7", muted="#85536f", violet="#a52a96", coral="#e86a70"),
+    "dark": dict(bg="#21102f", text="#fff1f5", title="#ff78cb", line="#ff78cb", border="#754084", muted="#cbb2d0", border_opacity=".65", violet="#b478f1", coral="#ffab78"),
+    "light": dict(bg="#fcf6fa", text="#462039", title="#b01479", line="#d0208c", border="#e6bed7", muted="#85536f", border_opacity=".8", violet="#a52a96", coral="#e86a70"),
 }
 QUERY = """
 query($login: String!, $from: DateTime!, $to: DateTime!) {
@@ -76,13 +76,13 @@ def render(dates, counts, theme, motion=False):
     line = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in coords)
     area = line + f" L{right} {bottom} L{left} {bottom} Z"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="205" viewBox="0 0 495 205" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="207" viewBox="0 -1 495 207" role="img" aria-labelledby="title desc">',
         '<title id="title">Last 90 Days</title>',
         f'<desc id="desc">{sum(counts)} contributions from {dates[0]} to {dates[-1]}.</desc>',
-        f'<rect x="0.5" y="0.5" width="494" height="204" rx="9" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+        f'<rect x="0.5" y="0.5" width="494" height="204" rx="9" fill="{c["bg"]}" stroke="{c["border"]}" stroke-opacity="{c["border_opacity"]}"/>',
         '<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">',
-        f'<text x="25" y="34" font-size="18" font-weight="600" fill="{c["title"]}">Last 90 Days</text>',
-        f'<text x="470" y="33" text-anchor="end" font-size="14" font-weight="600" fill="{c["text"]}">{sum(counts):,} contributions</text>',
+        f'<text x="20" y="34" font-size="18" font-weight="600" fill="{c["title"]}">Last 90 Days</text>',
+        f'<text x="475" y="33" text-anchor="end" font-size="14" font-weight="600" fill="{c["text"]}">{sum(counts):,} contributions</text>',
     ]
     for i in range(5):
         y = bottom - (bottom-top)*i/4
@@ -91,13 +91,13 @@ def render(dates, counts, theme, motion=False):
             f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["muted"]}">{i*step}</text>',
         ])
     # The gradient and real data points are identical in both variants.
-    parts.append(f'<defs><linearGradient id="line-gradient" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{right}" y2="0"><stop stop-color="{c["violet"]}"/><stop offset=".55" stop-color="{c["line"]}"/><stop offset="1" stop-color="{c["coral"]}"/></linearGradient><linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1"><stop stop-color="{c["line"]}" stop-opacity=".30"/><stop offset="1" stop-color="{c["line"]}" stop-opacity=".025"/></linearGradient></defs>')
+    parts.append(f'<defs><linearGradient id="line-gradient" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{right}" y2="0"><stop stop-color="{c["violet"]}"/><stop offset=".55" stop-color="{c["line"]}"/><stop offset="1" stop-color="{c["coral"]}"/></linearGradient><linearGradient id="area-fade" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bottom}"><stop stop-color="#ffffff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".045"/></linearGradient><mask id="area-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="{left}" y="{top}" width="{right-left}" height="{bottom-top}"><rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}" fill="url(#area-fade)"/></mask></defs>')
     if motion:
         rounded = [(round(x, 2), round(y, 2)) for x, y in coords]
         length = sum(math.hypot(b[0] - a[0], b[1] - a[1])
                      for a, b in zip(rounded, rounded[1:]))
         parts.extend([
-            f'<path d="{area}" fill="url(#area-gradient)"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.67;1" calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1" dur="2.7s" fill="freeze"/></path>',
+            f'<path d="{area}" fill="url(#line-gradient)" mask="url(#area-mask)"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.67;1" calcMode="spline" keySplines="0 0 1 1;.42 0 .58 1" dur="2.7s" fill="freeze"/></path>',
             f'<path d="{line}" fill="none" stroke="url(#line-gradient)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="{length:.3f} {length:.3f}" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="{length:.3f}" to="0" dur="2.2s" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .58 1" fill="freeze"/></path>',
             f'<defs><radialGradient id="trace-glow"><stop stop-color="{c["line"]}" stop-opacity=".55"/><stop offset="1" stop-color="{c["line"]}" stop-opacity="0"/></radialGradient></defs>',
             '<g opacity="0" aria-hidden="true">',
@@ -109,7 +109,7 @@ def render(dates, counts, theme, motion=False):
         ])
     else:
         parts.extend([
-            f'<path d="{area}" fill="url(#area-gradient)"/>',
+            f'<path d="{area}" fill="url(#line-gradient)" mask="url(#area-mask)"/>',
             f'<path d="{line}" fill="none" stroke="url(#line-gradient)" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"/>',
         ])
     for i, anchor in ((0, "start"), (45, "middle"), (89, "end")):
@@ -212,11 +212,11 @@ def fetch_repos():
 def frame(title, height, theme, desc):
     c = theme
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="495" height="{height}" viewBox="0 0 495 {height}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="495" height="{height+2}" viewBox="0 -1 495 {height+2}" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>',
-        f'<rect x=".5" y=".5" width="494" height="{height-1}" rx="9" fill="{c["bg"]}" stroke="{c["border"]}"/>',
+        f'<rect x=".5" y=".5" width="494" height="{height-1}" rx="9" fill="{c["bg"]}" stroke="{c["border"]}" stroke-opacity="{c["border_opacity"]}"/>',
         '<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">',
-        f'<text x="25" y="32" font-size="18" font-weight="600" fill="{c["title"]}">{escape(title)}</text>',
+        f'<text x="20" y="32" font-size="18" font-weight="600" fill="{c["title"]}">{escape(title)}</text>',
     ]
 
 
@@ -238,17 +238,17 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
     c = theme
     parts = frame("GitHub Stats", 175, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
     parts.append(f'<line x1="200" x2="200" y1="46" y2="150" stroke="{c["border"]}" stroke-opacity=".65"/>')
-    # Contributions is the lead metric; the other four occupy a compact 2x2
-    # grid, and public repositories remains a quiet supporting metric.
-    positions = [(25, 85, 39, 165), (221, 74, 23, 125), (353, 74, 23, 117),
-                 (221, 131, 23, 125), (353, 131, 23, 117), (25, 140, 11, 40)]
+    # Contributions is the lead metric; the remaining five share secondary
+    # typography, with all three lower metrics on the same baseline.
+    positions = [(20, 85, 39, 170), (221, 74, 23, 125), (353, 74, 23, 122),
+                 (221, 137, 23, 125), (353, 137, 23, 122), (20, 137, 23, 170)]
     for i, (label, value) in enumerate(metrics):
         x, y, nominal, available = positions[i]
-        ink = c["title"] if i == 0 else c["muted"] if i == 5 else c["text"]
+        ink = c["title"] if i == 0 else c["text"]
         text = f"{value:,}"
         units = sum(.30 if char == "," else .60 for char in text)
         size = min(nominal, available / max(units, .6))
-        weight = 400 if i == 5 else 600
+        weight = 600
         advance = 0.60 * size
         comma_advance = 0.30 * size
         pitch = 1.24 * size
@@ -263,12 +263,9 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
         # typography aligned even when different system fonts are substituted.
         x_list = " ".join(f"{p:.3f}" for p in positions_x)
         parts.append(f'<text x="{x_list}" y="{y}" {attrs}>{text}{hide}</text>')
-        if i == 5:
-            parts.append(f'<text x="{x+offset+3:.3f}" y="{y}" font-size="11" fill="{c["muted"]}">public repositories</text>')
-        else:
-            label_y = y + (20 if i == 0 else 16)
-            label_size = 11 if i == 0 else 10
-            parts.append(f'<text x="{x}" y="{label_y}" font-size="{label_size}" fill="{c["muted"]}">{escape(label)}</text>')
+        label_y = y + (20 if i == 0 else 16)
+        label_size = 11 if i == 0 else 10
+        parts.append(f'<text x="{x}" y="{label_y}" font-size="{label_size}" fill="{c["muted"]}">{escape(label)}</text>')
         if not motion:
             continue
         parts.append('<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="0s" dur="2.2s"/>')
@@ -294,9 +291,9 @@ def render_languages(languages, colors, theme, motion=False):
     c = theme
     total = sum(languages.values())
     parts = frame("Top Languages", 135, c, "Language byte shares in owned public non-fork repositories, excluding the profile repository.")
-    parts.append(f'<text x="470" y="31" text-anchor="end" font-size="10" fill="{c["muted"]}">By code volume</text>')
+    parts.append(f'<text x="475" y="31" text-anchor="end" font-size="10" fill="{c["muted"]}">By code volume</text>')
     if not total:
-        parts.append(f'<text x="25" y="78" font-size="12" fill="{c["text"]}">No language data available</text>')
+        parts.append(f'<text x="20" y="78" font-size="12" fill="{c["text"]}">No language data available</text>')
         return finish(parts)
     ordered = sorted(languages.items(), key=lambda pair: (-pair[1], pair[0]))
     # Show up to four individually, group the remainder rather than renormalizing.
@@ -304,20 +301,20 @@ def render_languages(languages, colors, theme, motion=False):
     remainder = total - sum(size for _, size, _ in shown)
     if remainder:
         shown.append(("Others", remainder, "#8b8294"))
-    reveal = ('<clipPath id="bar-reveal"><rect x="25" y="49" width="445" height="13">'
-              '<animate attributeName="width" from="0" to="445" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>'
+    reveal = ('<clipPath id="bar-reveal"><rect x="20" y="49" width="455" height="13">'
+              '<animate attributeName="width" from="0" to="455" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>'
               '</rect></clipPath>') if motion else ""
-    parts.append(f'<defs><clipPath id="bar"><rect x="25" y="49" width="445" height="13" rx="6.5"/></clipPath>{reveal}</defs>')
+    parts.append(f'<defs><clipPath id="bar"><rect x="20" y="49" width="455" height="13" rx="6.5"/></clipPath>{reveal}</defs>')
     parts.append('<g clip-path="url(#bar)">')
     if motion:
         parts.append('<g clip-path="url(#bar-reveal)">')
-    x = 25
+    x = 20
     def tint(color, target, amount):
         rgb = [int(color[i:i+2], 16) for i in (1, 3, 5)]
         return "#" + "".join(f"{round(v+(target-v)*amount):02x}" for v in rgb)
 
     for i, (name, size, color) in enumerate(shown):
-        width = 445 * size / total
+        width = 455 * size / total
         # Keep GitHub's language hue and legend swatch, with a subtle
         # darker-to-lighter gradient inside each exact-width segment.
         start = tint(color, 0, .12)
@@ -330,17 +327,21 @@ def render_languages(languages, colors, theme, motion=False):
         # The reveal and its leading highlight share exactly the same timing.
         parts.extend([
             '<defs><linearGradient id="bar-glint"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".65"/></linearGradient></defs>',
-            '<rect x="11" y="49" width="14" height="13" fill="url(#bar-glint)" opacity="0" aria-hidden="true">',
-            '<animate attributeName="x" from="11" to="456" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>',
+            '<rect x="6" y="49" width="14" height="13" fill="url(#bar-glint)" opacity="0" aria-hidden="true">',
+            '<animate attributeName="x" from="6" to="461" dur="1.8s" calcMode="spline" keyTimes="0;1" keySplines=".25 .1 .25 1" fill="freeze"/>',
             '<animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.78;1" dur="1.8s" fill="freeze"/>',
             '</rect>',
         ])
     parts.append('</g>')
     for i, (name, size, color) in enumerate(shown):
-        x = 25 + (i % 3) * 153
+        x = 20 + (i % 3) * 155
         y = 80 + (i // 3) * 26
         parts.append(f'<circle cx="{x+4}" cy="{y}" r="4" fill="{color}"/>')
-        parts.append(f'<text x="{x+15}" y="{y+4}" font-size="11" fill="{c["text"]}">{escape(name)} {size/total:.1%}</text>')
+        # Reserve a dedicated, right-aligned percentage column. Long names
+        # retain their full text while fitting within the legend cell.
+        name_fit = ' textLength="87" lengthAdjust="spacingAndGlyphs"' if len(name) * 6.1 > 87 else ""
+        parts.append(f'<text x="{x+15}" y="{y+4}" font-size="11" fill="{c["text"]}"{name_fit}>{escape(name)}</text>')
+        parts.append(f'<text x="{x+145}" y="{y+4}" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="{c["muted"]}">{size/total:.1%}</text>')
     return finish(parts)
 
 
