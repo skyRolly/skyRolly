@@ -11,10 +11,10 @@
     </linearGradient>
     <linearGradient id="wave" gradientUnits="userSpaceOnUse" x1="16" y1="68" x2="478" y2="68">
       <stop offset="0%" stop-color="#ffc9dc" stop-opacity=".52"/>
-      <stop offset="23%" stop-color="#ffc9dc" stop-opacity=".20"/>
-      <stop offset="33%" stop-color="#ffc9dc" stop-opacity="0"/>
-      <stop offset="67%" stop-color="#ffc9dc" stop-opacity="0"/>
-      <stop offset="77%" stop-color="#ffc9dc" stop-opacity=".20"/>
+      <stop offset="12%" stop-color="#ffc9dc" stop-opacity=".20"/>
+      <stop offset="20%" stop-color="#ffc9dc" stop-opacity="0"/>
+      <stop offset="80%" stop-color="#ffc9dc" stop-opacity="0"/>
+      <stop offset="88%" stop-color="#ffc9dc" stop-opacity=".20"/>
       <stop offset="100%" stop-color="#ffc9dc" stop-opacity=".52"/>
     </linearGradient>
     <radialGradient id="focus">

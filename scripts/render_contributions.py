@@ -91,7 +91,8 @@ def render(dates, counts, theme, motion=False):
             f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["muted"]}">{i*step}</text>',
         ])
     # The gradient and real data points are identical in both variants.
-    parts.append(f'<defs><linearGradient id="line-gradient" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{right}" y2="0"><stop stop-color="{c["violet"]}"/><stop offset=".55" stop-color="{c["line"]}"/><stop offset="1" stop-color="{c["coral"]}"/></linearGradient><linearGradient id="area-fade" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bottom}"><stop stop-color="#ffffff" stop-opacity=".46"/><stop offset="1" stop-color="#ffffff" stop-opacity=".045"/></linearGradient><mask id="area-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="{left}" y="{top}" width="{right-left}" height="{bottom-top}"><rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}" fill="url(#area-fade)"/></mask></defs>')
+    area_top, area_bottom = (.58, .14) if c["bg"] == THEMES["dark"]["bg"] else (.54, .16)
+    parts.append(f'<defs><linearGradient id="line-gradient" gradientUnits="userSpaceOnUse" x1="{left}" y1="0" x2="{right}" y2="0"><stop stop-color="{c["violet"]}"/><stop offset=".55" stop-color="{c["line"]}"/><stop offset="1" stop-color="{c["coral"]}"/></linearGradient><linearGradient id="area-fade" gradientUnits="userSpaceOnUse" x1="0" y1="{top}" x2="0" y2="{bottom}"><stop stop-color="#ffffff" stop-opacity="{area_top}"/><stop offset="1" stop-color="#ffffff" stop-opacity="{area_bottom}"/></linearGradient><mask id="area-mask" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="{left}" y="{top}" width="{right-left}" height="{bottom-top}"><rect x="{left}" y="{top}" width="{right-left}" height="{bottom-top}" fill="url(#area-fade)"/></mask></defs>')
     if motion:
         rounded = [(round(x, 2), round(y, 2)) for x, y in coords]
         length = sum(math.hypot(b[0] - a[0], b[1] - a[1])
@@ -240,17 +241,19 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
     parts.append(f'<line x1="200" x2="200" y1="46" y2="150" stroke="{c["border"]}" stroke-opacity=".65"/>')
     # Contributions is the lead metric; the remaining five share secondary
     # typography, with all three lower metrics on the same baseline.
-    positions = [(20, 85, 39, 170), (221, 74, 23, 125), (353, 74, 23, 122),
+    positions = [(20, 85, 39, 170), (221, 85, 23, 125), (353, 85, 23, 122),
                  (221, 137, 23, 125), (353, 137, 23, 122), (20, 137, 23, 170)]
     for i, (label, value) in enumerate(metrics):
         x, y, nominal, available = positions[i]
         ink = c["title"] if i == 0 else c["text"]
         text = f"{value:,}"
-        units = sum(.30 if char == "," else .60 for char in text)
-        size = min(nominal, available / max(units, .6))
+        digit_units = .57 if i == 0 else .60
+        comma_units = .26 if i == 0 else .30
+        units = sum(comma_units if char == "," else digit_units for char in text)
+        size = min(nominal, available / max(units, digit_units))
         weight = 600
-        advance = 0.60 * size
-        comma_advance = 0.30 * size
+        advance = digit_units * size
+        comma_advance = comma_units * size
         pitch = 1.24 * size
         positions_x = []
         offset = 0.0
@@ -263,7 +266,7 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
         # typography aligned even when different system fonts are substituted.
         x_list = " ".join(f"{p:.3f}" for p in positions_x)
         parts.append(f'<text x="{x_list}" y="{y}" {attrs}>{text}{hide}</text>')
-        label_y = y + (20 if i == 0 else 16)
+        label_y = y + (20 if i < 3 else 16)
         label_size = 11 if i == 0 else 10
         parts.append(f'<text x="{x}" y="{label_y}" font-size="{label_size}" fill="{c["muted"]}">{escape(label)}</text>')
         if not motion:
@@ -339,9 +342,9 @@ def render_languages(languages, colors, theme, motion=False):
         parts.append(f'<circle cx="{x+4}" cy="{y}" r="4" fill="{color}"/>')
         # Reserve a dedicated, right-aligned percentage column. Long names
         # retain their full text while fitting within the legend cell.
-        name_fit = ' textLength="87" lengthAdjust="spacingAndGlyphs"' if len(name) * 6.1 > 87 else ""
+        name_fit = ' textLength="73" lengthAdjust="spacingAndGlyphs"' if len(name) * 6.1 > 73 else ""
         parts.append(f'<text x="{x+15}" y="{y+4}" font-size="11" fill="{c["text"]}"{name_fit}>{escape(name)}</text>')
-        parts.append(f'<text x="{x+145}" y="{y+4}" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="{c["muted"]}">{size/total:.1%}</text>')
+        parts.append(f'<text x="{x+130}" y="{y+4}" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="{c["muted"]}">{size/total:.1%}</text>')
     return finish(parts)
 
 
