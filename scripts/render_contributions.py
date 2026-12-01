@@ -228,6 +228,88 @@ def finish(parts):
     return svg
 
 
+def count_roll_values(value):
+    """Sample a monotone count-up, preserving decimal carry boundaries."""
+    if value < 0:
+        raise ValueError("Negative statistic")
+    if value <= 24:
+        return list(range(value + 1))
+    # Integer smoothstep samples keep large counters compact and ease in/out.
+    n = 24
+    values = {0, 1, value}
+    for i in range(1, n):
+        values.add((value * i*i*(3*n-2*i) + n**3//2) // n**3)
+    boundary = 10
+    while boundary <= value:
+        values.update((boundary - 1, boundary))
+        boundary *= 10
+    return sorted(values)
+
+
+def count_roll(value, index, x, y, size, available, advance, comma_advance, attrs):
+    """Roll actual unpadded decimal values in image-safe SMIL."""
+    values = count_roll_values(value)
+    if len(values) == 1:
+        return 0, []
+    initial = 120
+    steps = len(values) - 1
+    duration = min(2040, max(400, steps * 180))
+    end = initial + duration
+    pitch = 1.24 * size
+    clip = f"count-roll-{index}"
+
+    def positions(text):
+        result = []
+        pos = x
+        for char in text:
+            result.append(pos)
+            pos += comma_advance if char == "," else advance
+        return result
+
+    def glyphs(text, xs, baseline):
+        if not text:
+            return ""
+        x_list = " ".join(f"{p:.3f}" for p in xs)
+        return f'<text x="{x_list}" y="{baseline:.3f}">{text}</text>'
+
+    def visible(start, finish):
+        return f'<set attributeName="visibility" to="visible" begin="{start}ms" dur="{finish-start}ms"/>'
+
+    parts = [
+        f'<defs><clipPath id="{clip}"><rect x="{x-size*.04:.3f}" y="{y-size:.3f}" width="{available+size*.15:.3f}" height="{pitch:.3f}"/></clipPath></defs>',
+        f'<g clip-path="url(#{clip})" {attrs} aria-hidden="true">',
+        '<g visibility="hidden">' + visible(0, initial) + glyphs("0", [x], y) + '</g>',
+    ]
+    for i, (before, after) in enumerate(zip(values, values[1:])):
+        start = initial + round(duration * i / steps)
+        finish = initial + round(duration * (i+1) / steps)
+        travel = min(125, max(1, round((finish-start)*.85)))
+        previous, following = f"{before:,}", f"{after:,}"
+        old_x, new_x = positions(previous), positions(following)
+        parts.append('<g visibility="hidden">' + visible(start, finish))
+        if len(previous) != len(following):
+            # Roll the complete formatted number across a carry boundary.
+            # This avoids any transient leading zero or premature comma.
+            old_text, old_positions = previous, old_x
+            new_text, new_positions = following, new_x
+        else:
+            # Keep unchanged characters stationary; only changed digits roll.
+            same = [j for j, (a, b) in enumerate(zip(previous, following)) if a == b]
+            changed = [j for j, (a, b) in enumerate(zip(previous, following)) if a != b]
+            parts.append(glyphs("".join(previous[j] for j in same), [old_x[j] for j in same], y))
+            old_text, old_positions = "".join(previous[j] for j in changed), [old_x[j] for j in changed]
+            new_text, new_positions = "".join(following[j] for j in changed), [new_x[j] for j in changed]
+        parts.extend([
+            '<g>',
+            f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-pitch:.3f}" begin="{start}ms" dur="{travel}ms" calcMode="spline" keyTimes="0;1" keySplines=".18 .75 .25 1" fill="freeze"/>',
+            glyphs(old_text, old_positions, y),
+            glyphs(new_text, new_positions, y+pitch),
+            '</g></g>',
+        ])
+    parts.append('</g>')
+    return end, parts
+
+
 def render_stats(stats, stars, public_repos, theme, motion=False):
     metrics = [
         ("Contributions · 1y", stats["contributionCalendar"]["totalContributions"]),
@@ -263,7 +345,8 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
             positions_x.append(x + offset)
             offset += comma_advance if char == "," else advance
         attrs = f'font-size="{size:.3f}" font-weight="{weight}" style="font-variant-numeric:tabular-nums" fill="{ink}"'
-        hide = '<set attributeName="opacity" to="0" begin="0s" dur="2.2s"/>' if motion else ""
+        roll_end, rolling = count_roll(value, i, x, y, size, available, advance, comma_advance, attrs) if motion else (0, [])
+        hide = f'<set attributeName="opacity" to="0" begin="0s" dur="{roll_end}ms"/>' if roll_end else ""
         # Explicit per-character x positions keep the animated and final
         # typography aligned even when different system fonts are substituted.
         x_list = " ".join(f"{p:.3f}" for p in positions_x)
@@ -271,24 +354,7 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
         label_y = y + (20 if i < 3 else 16)
         label_size = 11 if i == 0 else 10
         parts.append(f'<text x="{x}" y="{label_y}" font-size="{label_size}" fill="{c["muted"]}">{escape(label)}</text>')
-        if not motion:
-            continue
-        parts.append('<g opacity="0" aria-hidden="true"><set attributeName="opacity" to="1" begin="0s" dur="2.2s"/>')
-        for j, (char, pos) in enumerate(zip(text, positions_x)):
-            if char == ",":
-                parts.append(f'<text x="{pos:.3f}" y="{y}" {attrs}>,</text>')
-                continue
-            digit = int(char)
-            clip = f"wheel-{i}-{j}"
-            parts.append(f'<defs><clipPath id="{clip}"><rect x="{pos-size*.04:.3f}" y="{y-size:.3f}" width="{size*.68:.3f}" height="{pitch:.3f}"/></clipPath></defs>')
-            parts.append(f'<g clip-path="url(#{clip})"><g>')
-            if digit:
-                delay = min(440, i * 45 + j * 65)
-                parts.append(f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-digit*pitch:.3f}" begin="{delay}ms" dur="1500ms" calcMode="spline" keyTimes="0;1" keySplines=".18 .75 .25 1" fill="freeze"/>')
-            for k in range(digit + 1):
-                parts.append(f'<text x="{pos:.3f}" y="{y+k*pitch:.3f}" {attrs}>{k}</text>')
-            parts.append('</g></g>')
-        parts.append('</g>')
+        parts.extend(rolling)
     return finish(parts)
 
 
