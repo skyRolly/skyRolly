@@ -1,0 +1,961 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="177" viewBox="0 -1 495 177" role="img" aria-labelledby="title desc">
+<title id="title">GitHub Stats</title><desc id="desc">Contributions · 1y: 1,464; Commits · 1y: 1,040; Pull requests · 1y: 372; Stars earned: 6; Commit repos · 1y: 7; Public repositories: 46</desc>
+<rect x=".5" y=".5" width="494" height="174" rx="9" fill="#21102f" stroke="#754084" stroke-opacity=".65"/>
+<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
+<text x="20" y="32" font-size="18" font-weight="600" fill="#ff78cb">GitHub Stats</text>
+<defs><linearGradient id="stats-divider" gradientUnits="userSpaceOnUse" x1="200" y1="46" x2="200" y2="150"><stop stop-color="#754084" stop-opacity="0"/><stop offset=".25" stop-color="#754084" stop-opacity=".65"/><stop offset=".75" stop-color="#754084" stop-opacity=".65"/><stop offset="1" stop-color="#754084" stop-opacity="0"/></linearGradient></defs>
+<line x1="200" x2="200" y1="46" y2="150" stroke="url(#stats-divider)"/>
+<text x="20.000 42.230 52.370 74.600 96.830" y="85" font-size="39.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#ff78cb">1,464<set attributeName="opacity" to="0" begin="0s" dur="2160ms"/></text>
+<text x="20" y="105" font-size="11" fill="#cbb2d0">Contributions · 1y</text>
+<defs><clipPath id="count-roll-0"><rect x="18.440" y="46.000" width="175.850" height="48.360"/></clipPath></defs>
+<g clip-path="url(#count-roll-0)" font-size="39.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#ff78cb" aria-hidden="true">
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="0ms" dur="120ms"/><text x="20.000" y="85.000">0</text></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="120ms" dur="220ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="120ms" dur="220ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.00000000 .666667 0.53586498" fill="freeze"/>
+<text x="20.000" y="85.000">0</text>
+<text x="20.000" y="133.360">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="340ms" dur="96ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="340ms" dur="96ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.20253165 .666667 0.62790698" fill="freeze"/>
+<text x="20.000" y="85.000">1</text>
+<text x="20.000" y="133.360">7</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="436ms" dur="76ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="436ms" dur="76ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.29457364 .666667 0.64568765" fill="freeze"/>
+<text x="20.000" y="85.000">7</text>
+<text x="20.000" y="133.360">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="512ms" dur="67ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -15.000" begin="512ms" dur="67ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31235431 .666667 0.64829396" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="512ms" dur="67ms" fill="freeze"/>
+<text x="20.000" y="85.000">9</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="512ms" dur="67ms" fill="freeze"/>
+<text x="20.000 42.230" y="100.000">10</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="579ms" dur="60ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="579ms" dur="60ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31496063 .666667 0.65517241" fill="freeze"/>
+<text x="20.000 42.230" y="85.000">10</text>
+<text x="20.000 42.230" y="133.360">29</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="639ms" dur="56ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="639ms" dur="56ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32183908 .666667 0.65749235" fill="freeze"/>
+<text x="20.000 42.230" y="85.000">29</text>
+<text x="20.000 42.230" y="133.360">63</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="695ms" dur="53ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="695ms" dur="53ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32415902 .666667 0.65695793" fill="freeze"/>
+<text x="20.000 42.230" y="85.000">63</text>
+<text x="20.000 42.230" y="133.360">99</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="748ms" dur="50ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -15.000" begin="748ms" dur="50ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32362460 .666667 0.66329966" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="748ms" dur="50ms" fill="freeze"/>
+<text x="20.000 42.230" y="85.000">99</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="748ms" dur="50ms" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="100.000">100</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="798ms" dur="49ms"/>
+<text x="20.000 42.230" y="85.000">10</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="798ms" dur="49ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32996633 .666667 0.65972222" fill="freeze"/>
+<text x="64.460" y="85.000">0</text>
+<text x="64.460" y="133.360">8</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="847ms" dur="47ms"/>
+<text x="20.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="847ms" dur="47ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32638889 .666667 0.66308244" fill="freeze"/>
+<text x="42.230 64.460" y="85.000">08</text>
+<text x="42.230 64.460" y="133.360">64</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="894ms" dur="46ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="894ms" dur="46ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32974910 .666667 0.66300366" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">164</text>
+<text x="20.000 42.230 64.460" y="133.360">229</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="940ms" dur="45ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="940ms" dur="45ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32967033 .666667 0.66666667" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">229</text>
+<text x="20.000 42.230 64.460" y="133.360">301</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="985ms" dur="45ms"/>
+<text x="20.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="985ms" dur="45ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66292135" fill="freeze"/>
+<text x="42.230 64.460" y="85.000">01</text>
+<text x="42.230 64.460" y="133.360">80</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1030ms" dur="44ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1030ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32958801 .666667 0.66666667" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">380</text>
+<text x="20.000 42.230 64.460" y="133.360">463</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1074ms" dur="44ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1074ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66666667" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">463</text>
+<text x="20.000 42.230 64.460" y="133.360">551</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1118ms" dur="44ms"/>
+<text x="64.460" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1118ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66666667" fill="freeze"/>
+<text x="20.000 42.230" y="85.000">55</text>
+<text x="20.000 42.230" y="133.360">64</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1162ms" dur="44ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1162ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66666667" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">641</text>
+<text x="20.000 42.230 64.460" y="133.360">732</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1206ms" dur="44ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1206ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67041199" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">732</text>
+<text x="20.000 42.230 64.460" y="133.360">823</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1250ms" dur="45ms"/>
+<text x="64.460" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1250ms" dur="45ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33707865 .666667 0.66666667" fill="freeze"/>
+<text x="20.000 42.230" y="85.000">82</text>
+<text x="20.000 42.230" y="133.360">91</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1295ms" dur="45ms"/>
+<text x="20.000" y="85.000">9</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1295ms" dur="45ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67032967" fill="freeze"/>
+<text x="42.230 64.460" y="85.000">13</text>
+<text x="42.230 64.460" y="133.360">99</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1340ms" dur="46ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -15.000" begin="1340ms" dur="46ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33699634 .666667 0.67025090" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="1340ms" dur="46ms" fill="freeze"/>
+<text x="20.000 42.230 64.460" y="85.000">999</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="1340ms" dur="46ms" fill="freeze"/>
+<text x="20.000 42.230 52.370 74.600 96.830" y="100.000">1,000</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1386ms" dur="47ms"/>
+<text x="20.000 42.230 52.370 74.600" y="85.000">1,00</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1386ms" dur="47ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33691756 .666667 0.67361111" fill="freeze"/>
+<text x="96.830" y="85.000">0</text>
+<text x="96.830" y="133.360">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1433ms" dur="49ms"/>
+<text x="20.000 42.230 52.370" y="85.000">1,0</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1433ms" dur="49ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34027778 .666667 0.67003367" fill="freeze"/>
+<text x="74.600 96.830" y="85.000">01</text>
+<text x="74.600 96.830" y="133.360">84</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1482ms" dur="50ms"/>
+<text x="20.000 42.230" y="85.000">1,</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1482ms" dur="50ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33670034 .666667 0.67637540" fill="freeze"/>
+<text x="52.370 74.600 96.830" y="85.000">084</text>
+<text x="52.370 74.600 96.830" y="133.360">163</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1532ms" dur="53ms"/>
+<text x="20.000 42.230" y="85.000">1,</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1532ms" dur="53ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34304207 .666667 0.67584098" fill="freeze"/>
+<text x="52.370 74.600 96.830" y="85.000">163</text>
+<text x="52.370 74.600 96.830" y="133.360">235</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1585ms" dur="56ms"/>
+<text x="20.000 42.230" y="85.000">1,</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1585ms" dur="56ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34250765 .666667 0.67816092" fill="freeze"/>
+<text x="52.370 74.600 96.830" y="85.000">235</text>
+<text x="52.370 74.600 96.830" y="133.360">300</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1641ms" dur="60ms"/>
+<text x="20.000 42.230 52.370" y="85.000">1,3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1641ms" dur="60ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34482759 .666667 0.68503937" fill="freeze"/>
+<text x="74.600 96.830" y="85.000">00</text>
+<text x="74.600 96.830" y="133.360">56</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1701ms" dur="67ms"/>
+<text x="20.000 42.230" y="85.000">1,</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1701ms" dur="67ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35170604 .666667 0.68764569" fill="freeze"/>
+<text x="52.370 74.600 96.830" y="85.000">356</text>
+<text x="52.370 74.600 96.830" y="133.360">401</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1768ms" dur="76ms"/>
+<text x="20.000 42.230 52.370" y="85.000">1,4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1768ms" dur="76ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35431235 .666667 0.70542636" fill="freeze"/>
+<text x="74.600 96.830" y="85.000">01</text>
+<text x="74.600 96.830" y="133.360">35</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1844ms" dur="96ms"/>
+<text x="20.000 42.230 52.370" y="85.000">1,4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1844ms" dur="96ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.37209302 .666667 0.79746835" fill="freeze"/>
+<text x="74.600 96.830" y="85.000">35</text>
+<text x="74.600 96.830" y="133.360">57</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1940ms" dur="220ms"/>
+<text x="20.000 42.230 52.370" y="85.000">1,4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -48.360" begin="1940ms" dur="220ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.46413502 .666667 1.00000000" fill="freeze"/>
+<text x="74.600 96.830" y="85.000">57</text>
+<text x="74.600 96.830" y="133.360">64</text>
+</g></g>
+</g>
+<text x="221.000 234.800 241.700 255.500 269.300" y="85" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">1,040<set attributeName="opacity" to="0" begin="0s" dur="1950ms"/></text>
+<text x="221" y="105" font-size="10" fill="#cbb2d0">Commits · 1y</text>
+<defs><clipPath id="count-roll-1"><rect x="220.080" y="62.000" width="128.450" height="28.520"/></clipPath></defs>
+<g clip-path="url(#count-roll-1)" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5" aria-hidden="true">
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="0ms" dur="120ms"/><text x="221.000" y="85.000">0</text></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="120ms" dur="197ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="120ms" dur="197ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.00000000 .666667 0.53592462" fill="freeze"/>
+<text x="221.000" y="85.000">0</text>
+<text x="221.000" y="113.520">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="317ms" dur="86ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="317ms" dur="86ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.20259128 .666667 0.63010753" fill="freeze"/>
+<text x="221.000" y="85.000">1</text>
+<text x="221.000" y="113.520">5</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="403ms" dur="69ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="403ms" dur="69ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.29677419 .666667 0.64341085" fill="freeze"/>
+<text x="221.000" y="85.000">5</text>
+<text x="221.000" y="113.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="472ms" dur="60ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -8.846" begin="472ms" dur="60ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31007752 .666667 0.64912281" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="472ms" dur="60ms" fill="freeze"/>
+<text x="221.000" y="85.000">9</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="472ms" dur="60ms" fill="freeze"/>
+<text x="221.000 234.800" y="93.846">10</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="532ms" dur="54ms"/>
+<text x="234.800" y="85.000">0</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="532ms" dur="54ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31578947 .666667 0.65384615" fill="freeze"/>
+<text x="221.000" y="85.000">1</text>
+<text x="221.000" y="113.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="586ms" dur="50ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="586ms" dur="50ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32051282 .666667 0.65635739" fill="freeze"/>
+<text x="221.000 234.800" y="85.000">20</text>
+<text x="221.000 234.800" y="113.520">45</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="636ms" dur="47ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="636ms" dur="47ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32302405 .666667 0.65942029" fill="freeze"/>
+<text x="221.000 234.800" y="85.000">45</text>
+<text x="221.000 234.800" y="113.520">77</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="683ms" dur="45ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="683ms" dur="45ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32608696 .666667 0.66292135" fill="freeze"/>
+<text x="221.000 234.800" y="85.000">77</text>
+<text x="221.000 234.800" y="113.520">99</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="728ms" dur="44ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -8.846" begin="728ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32958801 .666667 0.65891473" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="728ms" dur="44ms" fill="freeze"/>
+<text x="221.000 234.800" y="85.000">99</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="728ms" dur="44ms" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="93.846">100</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="772ms" dur="42ms"/>
+<text x="221.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="772ms" dur="42ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32558140 .666667 0.66666667" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">00</text>
+<text x="234.800 248.600" y="113.520">17</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="814ms" dur="42ms"/>
+<text x="221.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="814ms" dur="42ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.65853659" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">17</text>
+<text x="234.800 248.600" y="113.520">63</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="856ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="856ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32520325 .666667 0.66666667" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">163</text>
+<text x="221.000 234.800 248.600" y="113.520">214</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="896ms" dur="40ms"/>
+<text x="221.000" y="85.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="896ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66666667" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">14</text>
+<text x="234.800 248.600" y="113.520">70</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="936ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="936ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66244726" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">270</text>
+<text x="221.000 234.800 248.600" y="113.520">329</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="976ms" dur="39ms"/>
+<text x="221.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="976ms" dur="39ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32911392 .666667 0.67088608" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">29</text>
+<text x="234.800 248.600" y="113.520">91</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1015ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1015ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33755274 .666667 0.66244726" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">391</text>
+<text x="221.000 234.800 248.600" y="113.520">455</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1055ms" dur="39ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1055ms" dur="39ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32911392 .666667 0.67088608" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">455</text>
+<text x="221.000 234.800 248.600" y="113.520">520</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1094ms" dur="40ms"/>
+<text x="221.000" y="85.000">5</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1094ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33755274 .666667 0.66666667" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">20</text>
+<text x="234.800 248.600" y="113.520">85</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1134ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1134ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66666667" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">585</text>
+<text x="221.000 234.800 248.600" y="113.520">649</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1174ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1174ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67479675" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">649</text>
+<text x="221.000 234.800 248.600" y="113.520">711</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1214ms" dur="42ms"/>
+<text x="221.000" y="85.000">7</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1214ms" dur="42ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34146341 .666667 0.66666667" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">11</text>
+<text x="234.800 248.600" y="113.520">70</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1256ms" dur="42ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1256ms" dur="42ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67441860" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">770</text>
+<text x="221.000 234.800 248.600" y="113.520">826</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1298ms" dur="44ms"/>
+<text x="221.000" y="85.000">8</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1298ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34108527 .666667 0.67041199" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">26</text>
+<text x="234.800 248.600" y="113.520">78</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1342ms" dur="45ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1342ms" dur="45ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33707865 .666667 0.67391304" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">878</text>
+<text x="221.000 234.800 248.600" y="113.520">923</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1387ms" dur="47ms"/>
+<text x="221.000 248.600" y="85.000">93</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1387ms" dur="47ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34057971 .666667 0.67697595" fill="freeze"/>
+<text x="234.800" y="85.000">2</text>
+<text x="234.800" y="113.520">6</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1434ms" dur="50ms"/>
+<text x="221.000" y="85.000">9</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1434ms" dur="50ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34364261 .666667 0.67948718" fill="freeze"/>
+<text x="234.800 248.600" y="85.000">63</text>
+<text x="234.800 248.600" y="113.520">95</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1484ms" dur="54ms"/>
+<text x="221.000 234.800" y="85.000">99</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1484ms" dur="54ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34615385 .666667 0.68421053" fill="freeze"/>
+<text x="248.600" y="85.000">5</text>
+<text x="248.600" y="113.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1538ms" dur="60ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -8.846" begin="1538ms" dur="60ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35087719 .666667 0.68992248" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="1538ms" dur="60ms" fill="freeze"/>
+<text x="221.000 234.800 248.600" y="85.000">999</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="1538ms" dur="60ms" fill="freeze"/>
+<text x="221.000 234.800 241.700 255.500 269.300" y="93.846">1,000</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1598ms" dur="69ms"/>
+<text x="221.000 234.800 241.700 269.300" y="85.000">1,00</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1598ms" dur="69ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35658915 .666667 0.70322581" fill="freeze"/>
+<text x="255.500" y="85.000">0</text>
+<text x="255.500" y="113.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1667ms" dur="86ms"/>
+<text x="221.000 234.800 241.700" y="85.000">1,0</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1667ms" dur="86ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.36989247 .666667 0.79740872" fill="freeze"/>
+<text x="255.500 269.300" y="85.000">20</text>
+<text x="255.500 269.300" y="113.520">35</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1753ms" dur="197ms"/>
+<text x="221.000 234.800 241.700" y="85.000">1,0</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1753ms" dur="197ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.46407538 .666667 1.00000000" fill="freeze"/>
+<text x="255.500 269.300" y="85.000">35</text>
+<text x="255.500 269.300" y="113.520">40</text>
+</g></g>
+</g>
+<text x="353.000 366.800 380.600" y="85" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">372<set attributeName="opacity" to="0" begin="0s" dur="1650ms"/></text>
+<text x="353" y="105" font-size="10" fill="#cbb2d0">Pull requests · 1y</text>
+<defs><clipPath id="count-roll-2"><rect x="352.080" y="62.000" width="125.450" height="28.520"/></clipPath></defs>
+<g clip-path="url(#count-roll-2)" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5" aria-hidden="true">
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="0ms" dur="120ms"/><text x="353.000" y="85.000">0</text></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="120ms" dur="170ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="120ms" dur="170ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.00000000 .666667 0.53741497" fill="freeze"/>
+<text x="353.000" y="85.000">0</text>
+<text x="353.000" y="113.520">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="290ms" dur="75ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="290ms" dur="75ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.20408163 .666667 0.62962963" fill="freeze"/>
+<text x="353.000" y="85.000">1</text>
+<text x="353.000" y="113.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="365ms" dur="60ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="365ms" dur="60ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.29629630 .666667 0.64285714" fill="freeze"/>
+<text x="353.000" y="85.000">2</text>
+<text x="353.000" y="113.520">7</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="425ms" dur="52ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="425ms" dur="52ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.30952381 .666667 0.64983165" fill="freeze"/>
+<text x="353.000" y="85.000">7</text>
+<text x="353.000" y="113.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="477ms" dur="47ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -8.846" begin="477ms" dur="47ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31649832 .666667 0.65567766" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="477ms" dur="47ms" fill="freeze"/>
+<text x="353.000" y="85.000">9</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="477ms" dur="47ms" fill="freeze"/>
+<text x="353.000 366.800" y="93.846">10</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="524ms" dur="44ms"/>
+<text x="353.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="524ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32234432 .666667 0.65490196" fill="freeze"/>
+<text x="366.800" y="85.000">0</text>
+<text x="366.800" y="113.520">6</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="568ms" dur="41ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="568ms" dur="41ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32156863 .666667 0.66255144" fill="freeze"/>
+<text x="353.000 366.800" y="85.000">16</text>
+<text x="353.000 366.800" y="113.520">28</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="609ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="609ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32921811 .666667 0.65811966" fill="freeze"/>
+<text x="353.000 366.800" y="85.000">28</text>
+<text x="353.000 366.800" y="113.520">42</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="649ms" dur="38ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="649ms" dur="38ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32478632 .666667 0.66222222" fill="freeze"/>
+<text x="353.000 366.800" y="85.000">42</text>
+<text x="353.000 366.800" y="113.520">58</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="687ms" dur="37ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="687ms" dur="37ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32888889 .666667 0.66666667" fill="freeze"/>
+<text x="353.000 366.800" y="85.000">58</text>
+<text x="353.000 366.800" y="113.520">76</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="724ms" dur="37ms"/>
+<text x="366.800" y="85.000">6</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="724ms" dur="37ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66210046" fill="freeze"/>
+<text x="353.000" y="85.000">7</text>
+<text x="353.000" y="113.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="761ms" dur="36ms"/>
+<text x="353.000" y="85.000">9</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="761ms" dur="36ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32876712 .666667 0.66197183" fill="freeze"/>
+<text x="366.800" y="85.000">6</text>
+<text x="366.800" y="113.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="797ms" dur="35ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -8.846" begin="797ms" dur="35ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32863850 .666667 0.66666667" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="797ms" dur="35ms" fill="freeze"/>
+<text x="353.000 366.800" y="85.000">99</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="797ms" dur="35ms" fill="freeze"/>
+<text x="353.000 366.800 380.600" y="93.846">100</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="832ms" dur="35ms"/>
+<text x="353.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="832ms" dur="35ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67136150" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">00</text>
+<text x="366.800 380.600" y="113.520">18</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="867ms" dur="36ms"/>
+<text x="353.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="867ms" dur="36ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33802817 .666667 0.66197183" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">18</text>
+<text x="366.800 380.600" y="113.520">40</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="903ms" dur="35ms"/>
+<text x="353.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="903ms" dur="35ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32863850 .666667 0.66666667" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">40</text>
+<text x="366.800 380.600" y="113.520">63</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="938ms" dur="35ms"/>
+<text x="353.000" y="85.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="938ms" dur="35ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67136150" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">63</text>
+<text x="366.800 380.600" y="113.520">86</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="973ms" dur="36ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="973ms" dur="36ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33802817 .666667 0.67123288" fill="freeze"/>
+<text x="353.000 366.800 380.600" y="85.000">186</text>
+<text x="353.000 366.800 380.600" y="113.520">209</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1009ms" dur="37ms"/>
+<text x="353.000" y="85.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1009ms" dur="37ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33789954 .666667 0.66666667" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">09</text>
+<text x="366.800 380.600" y="113.520">32</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1046ms" dur="37ms"/>
+<text x="353.000" y="85.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1046ms" dur="37ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67111111" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">32</text>
+<text x="366.800 380.600" y="113.520">54</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1083ms" dur="38ms"/>
+<text x="353.000" y="85.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1083ms" dur="38ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33777778 .666667 0.67521368" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">54</text>
+<text x="366.800 380.600" y="113.520">76</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1121ms" dur="40ms"/>
+<text x="353.000 380.600" y="85.000">26</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1121ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34188034 .666667 0.67078189" fill="freeze"/>
+<text x="366.800" y="85.000">7</text>
+<text x="366.800" y="113.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1161ms" dur="41ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1161ms" dur="41ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33744856 .666667 0.67843137" fill="freeze"/>
+<text x="353.000 366.800 380.600" y="85.000">296</text>
+<text x="353.000 366.800 380.600" y="113.520">314</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1202ms" dur="44ms"/>
+<text x="353.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1202ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34509804 .666667 0.67765568" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">14</text>
+<text x="366.800 380.600" y="113.520">30</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1246ms" dur="47ms"/>
+<text x="353.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1246ms" dur="47ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34432234 .666667 0.68350168" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">30</text>
+<text x="366.800 380.600" y="113.520">44</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1293ms" dur="52ms"/>
+<text x="353.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1293ms" dur="52ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35016835 .666667 0.69047619" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">44</text>
+<text x="366.800 380.600" y="113.520">56</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1345ms" dur="60ms"/>
+<text x="353.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1345ms" dur="60ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35714286 .666667 0.70370370" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">56</text>
+<text x="366.800 380.600" y="113.520">65</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1405ms" dur="75ms"/>
+<text x="353.000" y="85.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1405ms" dur="75ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.37037037 .666667 0.79591837" fill="freeze"/>
+<text x="366.800 380.600" y="85.000">65</text>
+<text x="366.800 380.600" y="113.520">70</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1480ms" dur="170ms"/>
+<text x="353.000 366.800" y="85.000">37</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1480ms" dur="170ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.46258503 .666667 1.00000000" fill="freeze"/>
+<text x="380.600" y="85.000">0</text>
+<text x="380.600" y="113.520">2</text>
+</g></g>
+</g>
+<text x="221.000" y="137" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">6<set attributeName="opacity" to="0" begin="0s" dur="850ms"/></text>
+<text x="221" y="153" font-size="10" fill="#cbb2d0">Stars earned</text>
+<defs><clipPath id="count-roll-3"><rect x="220.080" y="114.000" width="128.450" height="28.520"/></clipPath></defs>
+<g clip-path="url(#count-roll-3)" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5" aria-hidden="true">
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="0ms" dur="120ms"/><text x="221.000" y="137.000">0</text></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="120ms" dur="189ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="120ms" dur="189ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.00000000 .666667 0.55319149" fill="freeze"/>
+<text x="221.000" y="137.000">0</text>
+<text x="221.000" y="165.520">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="309ms" dur="93ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="309ms" dur="93ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.21985816 .666667 0.64772727" fill="freeze"/>
+<text x="221.000" y="137.000">1</text>
+<text x="221.000" y="165.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="402ms" dur="83ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="402ms" dur="83ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31439394 .666667 0.66666667" fill="freeze"/>
+<text x="221.000" y="137.000">2</text>
+<text x="221.000" y="165.520">3</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="485ms" dur="83ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="485ms" dur="83ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.68560606" fill="freeze"/>
+<text x="221.000" y="137.000">3</text>
+<text x="221.000" y="165.520">4</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="568ms" dur="93ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="568ms" dur="93ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35227273 .666667 0.78014184" fill="freeze"/>
+<text x="221.000" y="137.000">4</text>
+<text x="221.000" y="165.520">5</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="661ms" dur="189ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="661ms" dur="189ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.44680851 .666667 1.00000000" fill="freeze"/>
+<text x="221.000" y="137.000">5</text>
+<text x="221.000" y="165.520">6</text>
+</g></g>
+</g>
+<text x="353.000" y="137" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">7<set attributeName="opacity" to="0" begin="0s" dur="950ms"/></text>
+<text x="353" y="153" font-size="10" fill="#cbb2d0">Commit repos · 1y</text>
+<defs><clipPath id="count-roll-4"><rect x="352.080" y="114.000" width="125.450" height="28.520"/></clipPath></defs>
+<g clip-path="url(#count-roll-4)" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5" aria-hidden="true">
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="0ms" dur="120ms"/><text x="353.000" y="137.000">0</text></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="120ms" dur="197ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="120ms" dur="197ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.00000000 .666667 0.55176337" fill="freeze"/>
+<text x="353.000" y="137.000">0</text>
+<text x="353.000" y="165.520">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="317ms" dur="96ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="317ms" dur="96ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.21843003 .666667 0.64044944" fill="freeze"/>
+<text x="353.000" y="137.000">1</text>
+<text x="353.000" y="165.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="413ms" dur="82ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="413ms" dur="82ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.30711610 .666667 0.66255144" fill="freeze"/>
+<text x="353.000" y="137.000">2</text>
+<text x="353.000" y="165.520">3</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="495ms" dur="80ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="495ms" dur="80ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32921811 .666667 0.67078189" fill="freeze"/>
+<text x="353.000" y="137.000">3</text>
+<text x="353.000" y="165.520">4</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="575ms" dur="82ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="575ms" dur="82ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33744856 .666667 0.69288390" fill="freeze"/>
+<text x="353.000" y="137.000">4</text>
+<text x="353.000" y="165.520">5</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="657ms" dur="96ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="657ms" dur="96ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35955056 .666667 0.78156997" fill="freeze"/>
+<text x="353.000" y="137.000">5</text>
+<text x="353.000" y="165.520">6</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="753ms" dur="197ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="753ms" dur="197ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.44823663 .666667 1.00000000" fill="freeze"/>
+<text x="353.000" y="137.000">6</text>
+<text x="353.000" y="165.520">7</text>
+</g></g>
+</g>
+<text x="20.000 33.800" y="137" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">46<set attributeName="opacity" to="0" begin="0s" dur="1250ms"/></text>
+<text x="20" y="153" font-size="10" fill="#cbb2d0">Public repositories</text>
+<defs><clipPath id="count-roll-5"><rect x="19.080" y="114.000" width="173.450" height="28.520"/></clipPath></defs>
+<g clip-path="url(#count-roll-5)" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5" aria-hidden="true">
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="0ms" dur="120ms"/><text x="20.000" y="137.000">0</text></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="120ms" dur="142ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="120ms" dur="142ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.00000000 .666667 0.53821138" fill="freeze"/>
+<text x="20.000" y="137.000">0</text>
+<text x="20.000" y="165.520">1</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="262ms" dur="63ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="262ms" dur="63ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.20487805 .666667 0.63157895" fill="freeze"/>
+<text x="20.000" y="137.000">1</text>
+<text x="20.000" y="165.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="325ms" dur="51ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="325ms" dur="51ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.29824561 .666667 0.64210526" fill="freeze"/>
+<text x="20.000" y="137.000">2</text>
+<text x="20.000" y="165.520">3</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="376ms" dur="44ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="376ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.30877193 .666667 0.65079365" fill="freeze"/>
+<text x="20.000" y="137.000">3</text>
+<text x="20.000" y="165.520">5</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="420ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="420ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.31746032 .666667 0.65811966" fill="freeze"/>
+<text x="20.000" y="137.000">5</text>
+<text x="20.000" y="165.520">7</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="460ms" dur="38ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="460ms" dur="38ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32478632 .666667 0.65765766" fill="freeze"/>
+<text x="20.000" y="137.000">7</text>
+<text x="20.000" y="165.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="498ms" dur="36ms"/>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -8.846" begin="498ms" dur="36ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32432432 .666667 0.66197183" fill="freeze"/>
+<g opacity="1">
+<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines=".333333 0 .666667 1;0 0 1 1" begin="498ms" dur="36ms" fill="freeze"/>
+<text x="20.000" y="137.000">9</text>
+</g><g opacity="0">
+<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;.333333 0 .666667 1" begin="498ms" dur="36ms" fill="freeze"/>
+<text x="20.000 33.800" y="145.846">10</text>
+</g></g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="534ms" dur="35ms"/>
+<text x="20.000" y="137.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="534ms" dur="35ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32863850 .666667 0.66183575" fill="freeze"/>
+<text x="33.800" y="137.000">0</text>
+<text x="33.800" y="165.520">2</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="569ms" dur="34ms"/>
+<text x="20.000" y="137.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="569ms" dur="34ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32850242 .666667 0.66169154" fill="freeze"/>
+<text x="33.800" y="137.000">2</text>
+<text x="33.800" y="165.520">5</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="603ms" dur="33ms"/>
+<text x="20.000" y="137.000">1</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="603ms" dur="33ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32835821 .666667 0.66666667" fill="freeze"/>
+<text x="33.800" y="137.000">5</text>
+<text x="33.800" y="165.520">7</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="636ms" dur="33ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="636ms" dur="33ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.66153846" fill="freeze"/>
+<text x="20.000 33.800" y="137.000">17</text>
+<text x="20.000 33.800" y="165.520">20</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="669ms" dur="32ms"/>
+<text x="20.000" y="137.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="669ms" dur="32ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.32820513 .666667 0.67179487" fill="freeze"/>
+<text x="33.800" y="137.000">0</text>
+<text x="33.800" y="165.520">3</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="701ms" dur="33ms"/>
+<text x="20.000" y="137.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="701ms" dur="33ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33846154 .666667 0.66666667" fill="freeze"/>
+<text x="33.800" y="137.000">3</text>
+<text x="33.800" y="165.520">6</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="734ms" dur="33ms"/>
+<text x="20.000" y="137.000">2</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="734ms" dur="33ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33333333 .666667 0.67164179" fill="freeze"/>
+<text x="33.800" y="137.000">6</text>
+<text x="33.800" y="165.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="767ms" dur="34ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="767ms" dur="34ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33830846 .666667 0.67149758" fill="freeze"/>
+<text x="20.000 33.800" y="137.000">29</text>
+<text x="20.000 33.800" y="165.520">31</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="801ms" dur="35ms"/>
+<text x="20.000" y="137.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="801ms" dur="35ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33816425 .666667 0.67136150" fill="freeze"/>
+<text x="33.800" y="137.000">1</text>
+<text x="33.800" y="165.520">4</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="836ms" dur="36ms"/>
+<text x="20.000" y="137.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="836ms" dur="36ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.33802817 .666667 0.67567568" fill="freeze"/>
+<text x="33.800" y="137.000">4</text>
+<text x="33.800" y="165.520">7</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="872ms" dur="38ms"/>
+<text x="20.000" y="137.000">3</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="872ms" dur="38ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34234234 .666667 0.67521368" fill="freeze"/>
+<text x="33.800" y="137.000">7</text>
+<text x="33.800" y="165.520">9</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="910ms" dur="40ms"/>
+
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="910ms" dur="40ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34188034 .666667 0.68253968" fill="freeze"/>
+<text x="20.000 33.800" y="137.000">39</text>
+<text x="20.000 33.800" y="165.520">41</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="950ms" dur="44ms"/>
+<text x="20.000" y="137.000">4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="950ms" dur="44ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.34920635 .666667 0.69122807" fill="freeze"/>
+<text x="33.800" y="137.000">1</text>
+<text x="33.800" y="165.520">3</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="994ms" dur="51ms"/>
+<text x="20.000" y="137.000">4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="994ms" dur="51ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.35789474 .666667 0.70175439" fill="freeze"/>
+<text x="33.800" y="137.000">3</text>
+<text x="33.800" y="165.520">4</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1045ms" dur="63ms"/>
+<text x="20.000" y="137.000">4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1045ms" dur="63ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.36842105 .666667 0.79512195" fill="freeze"/>
+<text x="33.800" y="137.000">4</text>
+<text x="33.800" y="165.520">5</text>
+</g></g>
+<g visibility="hidden"><set attributeName="visibility" to="visible" begin="1108ms" dur="142ms"/>
+<text x="20.000" y="137.000">4</text>
+<g>
+<animateTransform attributeName="transform" type="translate" from="0 0" to="0 -28.520" begin="1108ms" dur="142ms" calcMode="spline" keyTimes="0;1" keySplines=".333333 0.46178862 .666667 1.00000000" fill="freeze"/>
+<text x="33.800" y="137.000">5</text>
+<text x="33.800" y="165.520">6</text>
+</g></g>
+</g>
+</g>
+</svg>
