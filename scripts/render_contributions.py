@@ -76,7 +76,7 @@ def render(dates, counts, theme, motion=False):
     line = "M" + " L".join(f"{x:.2f} {y:.2f}" for x, y in coords)
     area = line + f" L{right} {bottom} L{left} {bottom} Z"
     parts = [
-        '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="207" viewBox="0 -1 495 207" role="img" aria-labelledby="title desc">',
+        '<svg xmlns="http://www.w3.org/2000/svg" width="495" height="207" viewBox="0 -1 495 207" preserveAspectRatio="none" role="img" aria-labelledby="title desc">',
         '<title id="title">Last 90 Days</title>',
         f'<desc id="desc">{sum(counts)} contributions from {dates[0]} to {dates[-1]}.</desc>',
         f'<rect x="0.5" y="0.5" width="494" height="204" rx="9" fill="{c["bg"]}" stroke="{c["border"]}" stroke-opacity="{c["border_opacity"]}"/>',
@@ -214,7 +214,7 @@ def fetch_repos():
 def frame(title, height, theme, desc):
     c = theme
     return [
-        f'<svg xmlns="http://www.w3.org/2000/svg" width="495" height="{height+2}" viewBox="0 -1 495 {height+2}" role="img" aria-labelledby="title desc">',
+        f'<svg xmlns="http://www.w3.org/2000/svg" width="495" height="{height+2}" viewBox="0 -1 495 {height+2}" preserveAspectRatio="none" role="img" aria-labelledby="title desc">',
         f'<title id="title">{escape(title)}</title><desc id="desc">{escape(desc)}</desc>',
         f'<rect x=".5" y=".5" width="494" height="{height-1}" rx="9" fill="{c["bg"]}" stroke="{c["border"]}" stroke-opacity="{c["border_opacity"]}"/>',
         '<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">',
