@@ -246,6 +246,37 @@ def count_roll_values(value):
     return sorted(values)
 
 
+def count_roll_timeline(steps, duration):
+    """One continuous smoothstep across the whole roll, without per-digit stops."""
+    def progress(t):
+        return t*t*(3-2*t)
+
+    # Invert the shared progress curve at each complete roll. Round only
+    # the time boundaries (milliseconds), so adjacent SMIL segments meet.
+    times = [0]
+    for i in range(1, steps):
+        lo, hi = 0.0, 1.0
+        for _ in range(32):
+            mid = (lo + hi) / 2
+            if progress(mid) < i / steps:
+                lo = mid
+            else:
+                hi = mid
+        times.append(round(duration * (lo + hi) / 2))
+    times.append(duration)
+
+    # A cubic Hermite segment with time-linear Bezier x coordinates.
+    # Use the harmonic mean of adjacent velocities at each boundary, so
+    # the outgoing and incoming glyphs share the same instantaneous speed.
+    rates = [1 / (b-a) for a, b in zip(times, times[1:])]
+    velocity = [0.0] + [2*a*b/(a+b) for a, b in zip(rates, rates[1:])] + [0.0]
+    for i, (a, b) in enumerate(zip(times, times[1:])):
+        travel = b-a
+        y1 = velocity[i] * travel / 3
+        y2 = 1 - velocity[i+1] * travel / 3
+        yield a, b, f".333333 {y1:.8f} .666667 {y2:.8f}"
+
+
 def count_roll(value, index, x, y, size, available, advance, comma_advance, attrs):
     """Roll actual unpadded decimal values in image-safe SMIL."""
     values = count_roll_values(value)
@@ -253,8 +284,9 @@ def count_roll(value, index, x, y, size, available, advance, comma_advance, attr
         return 0, []
     initial = 120
     steps = len(values) - 1
-    duration = min(2040, max(400, steps * 180))
-    end = initial + duration
+    # Keep the main contribution count as the last metric to settle.
+    end = (2160, 1950, 1650, 850, 950, 1250)[index]
+    duration = end - initial
     pitch = 1.24 * size
     clip = f"count-roll-{index}"
 
@@ -280,10 +312,9 @@ def count_roll(value, index, x, y, size, available, advance, comma_advance, attr
         f'<g clip-path="url(#{clip})" {attrs} aria-hidden="true">',
         '<g visibility="hidden">' + visible(0, initial) + glyphs("0", [x], y) + '</g>',
     ]
-    for i, (before, after) in enumerate(zip(values, values[1:])):
-        start = initial + round(duration * i / steps)
-        finish = initial + round(duration * (i+1) / steps)
-        travel = min(125, max(1, round((finish-start)*.85)))
+    for (before, after), (a, b, spline) in zip(zip(values, values[1:]), count_roll_timeline(steps, duration)):
+        start, finish = initial + a, initial + b
+        travel = finish - start
         previous, following = f"{before:,}", f"{after:,}"
         old_x, new_x = positions(previous), positions(following)
         parts.append('<g visibility="hidden">' + visible(start, finish))
@@ -301,7 +332,7 @@ def count_roll(value, index, x, y, size, available, advance, comma_advance, attr
             new_text, new_positions = "".join(following[j] for j in changed), [new_x[j] for j in changed]
         parts.extend([
             '<g>',
-            f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-pitch:.3f}" begin="{start}ms" dur="{travel}ms" calcMode="spline" keyTimes="0;1" keySplines=".18 .75 .25 1" fill="freeze"/>',
+            f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-pitch:.3f}" begin="{start}ms" dur="{travel}ms" calcMode="spline" keyTimes="0;1" keySplines="{spline}" fill="freeze"/>',
             glyphs(old_text, old_positions, y),
             glyphs(new_text, new_positions, y+pitch),
             '</g></g>',
