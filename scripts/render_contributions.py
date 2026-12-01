@@ -319,17 +319,30 @@ def count_roll(value, index, x, y, size, available, advance, comma_advance, attr
         old_x, new_x = positions(previous), positions(following)
         parts.append('<g visibility="hidden">' + visible(start, finish))
         if len(previous) != len(following):
-            # Roll the complete formatted number across a carry boundary.
-            # This avoids any transient leading zero or premature comma.
-            old_text, old_positions = previous, old_x
-            new_text, new_positions = following, new_x
-        else:
-            # Keep unchanged characters stationary; only changed digits roll.
-            same = [j for j, (a, b) in enumerate(zip(previous, following)) if a == b]
-            changed = [j for j, (a, b) in enumerate(zip(previous, following)) if a != b]
-            parts.append(glyphs("".join(previous[j] for j in same), [old_x[j] for j in same], y))
-            old_text, old_positions = "".join(previous[j] for j in changed), [old_x[j] for j in changed]
-            new_text, new_positions = "".join(following[j] for j in changed), [new_x[j] for j in changed]
+            # Soft Handoff: keep both numbers left-aligned, shorten the
+            # vertical travel, and gently hand off opacity at the carry.
+            # The primary metric travels 15 px; secondary metrics scale
+            # proportionally. Reuse the shared roll timing and easing.
+            distance = size * (15 / 39)
+            fade = ".333333 0 .666667 1"
+            parts.extend([
+                '<g>',
+                f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-distance:.3f}" begin="{start}ms" dur="{travel}ms" calcMode="spline" keyTimes="0;1" keySplines="{spline}" fill="freeze"/>',
+                '<g opacity="1">',
+                f'<animate attributeName="opacity" values="1;0;0" keyTimes="0;.58;1" calcMode="spline" keySplines="{fade};0 0 1 1" begin="{start}ms" dur="{travel}ms" fill="freeze"/>',
+                glyphs(previous, old_x, y),
+                '</g><g opacity="0">',
+                f'<animate attributeName="opacity" values="0;0;1" keyTimes="0;.42;1" calcMode="spline" keySplines="0 0 1 1;{fade}" begin="{start}ms" dur="{travel}ms" fill="freeze"/>',
+                glyphs(following, new_x, y+distance),
+                '</g></g></g>',
+            ])
+            continue
+        # Keep unchanged characters stationary; only changed digits roll.
+        same = [j for j, (a, b) in enumerate(zip(previous, following)) if a == b]
+        changed = [j for j, (a, b) in enumerate(zip(previous, following)) if a != b]
+        parts.append(glyphs("".join(previous[j] for j in same), [old_x[j] for j in same], y))
+        old_text, old_positions = "".join(previous[j] for j in changed), [old_x[j] for j in changed]
+        new_text, new_positions = "".join(following[j] for j in changed), [new_x[j] for j in changed]
         parts.extend([
             '<g>',
             f'<animateTransform attributeName="transform" type="translate" from="0 0" to="0 {-pitch:.3f}" begin="{start}ms" dur="{travel}ms" calcMode="spline" keyTimes="0;1" keySplines="{spline}" fill="freeze"/>',
