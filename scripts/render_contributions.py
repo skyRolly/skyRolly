@@ -84,10 +84,11 @@ def render(dates, counts, theme, motion=False):
         f'<text x="20" y="34" font-size="18" font-weight="600" fill="{c["title"]}">Last 90 Days</text>',
         f'<text x="475" y="33" text-anchor="end" font-size="14" font-weight="600" fill="{c["text"]}">{sum(counts):,} contributions</text>',
     ]
+    grid_opacity = ".32" if c["bg"] == THEMES["dark"]["bg"] else ".55"
     for i in range(5):
         y = bottom - (bottom-top)*i/4
         parts.extend([
-            f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="{c["border"]}" stroke-opacity=".32" stroke-dasharray="3 4"/>',
+            f'<line x1="{left}" x2="{right}" y1="{y}" y2="{y}" stroke="{c["border"]}" stroke-opacity="{grid_opacity}" stroke-dasharray="3 4"/>',
             f'<text x="{left-8}" y="{y+3}" text-anchor="end" font-size="10" fill="{c["muted"]}">{i*step}</text>',
         ])
     # The gradient and real data points are identical in both variants.
@@ -238,7 +239,8 @@ def render_stats(stats, stars, public_repos, theme, motion=False):
     ]
     c = theme
     parts = frame("GitHub Stats", 175, c, "; ".join(f"{k}: {v:,}" for k, v in metrics))
-    parts.append(f'<line x1="200" x2="200" y1="46" y2="150" stroke="{c["border"]}" stroke-opacity=".65"/>')
+    parts.append(f'<defs><linearGradient id="stats-divider" gradientUnits="userSpaceOnUse" x1="200" y1="46" x2="200" y2="150"><stop stop-color="{c["border"]}" stop-opacity="0"/><stop offset=".25" stop-color="{c["border"]}" stop-opacity=".65"/><stop offset=".75" stop-color="{c["border"]}" stop-opacity=".65"/><stop offset="1" stop-color="{c["border"]}" stop-opacity="0"/></linearGradient></defs>')
+    parts.append('<line x1="200" x2="200" y1="46" y2="150" stroke="url(#stats-divider)"/>')
     # Contributions is the lead metric; the remaining five share secondary
     # typography, with all three lower metrics on the same baseline.
     positions = [(20, 85, 39, 170), (221, 85, 23, 125), (353, 85, 23, 122),
