@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="177" viewBox="0 -1 495 177" role="img" aria-labelledby="title desc">
+<title id="title">GitHub Stats</title><desc id="desc">Contributions · 1y: 1,460; Commits · 1y: 1,036; Pull requests · 1y: 372; Stars earned: 6; Commit repos · 1y: 7; Public repositories: 46</desc>
+<rect x=".5" y=".5" width="494" height="174" rx="9" fill="#21102f" stroke="#754084" stroke-opacity=".65"/>
+<g font-family="Segoe UI, Arial, Liberation Sans, sans-serif">
+<text x="20" y="32" font-size="18" font-weight="600" fill="#ff78cb">GitHub Stats</text>
+<defs><linearGradient id="stats-divider" gradientUnits="userSpaceOnUse" x1="200" y1="46" x2="200" y2="150"><stop stop-color="#754084" stop-opacity="0"/><stop offset=".25" stop-color="#754084" stop-opacity=".65"/><stop offset=".75" stop-color="#754084" stop-opacity=".65"/><stop offset="1" stop-color="#754084" stop-opacity="0"/></linearGradient></defs>
+<line x1="200" x2="200" y1="46" y2="150" stroke="url(#stats-divider)"/>
+<text x="20.000 42.230 52.370 74.600 96.830" y="85" font-size="39.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#ff78cb">1,460</text>
+<text x="20" y="105" font-size="11" fill="#cbb2d0">Contributions · 1y</text>
+<text x="221.000 234.800 241.700 255.500 269.300" y="85" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">1,036</text>
+<text x="221" y="105" font-size="10" fill="#cbb2d0">Commits · 1y</text>
+<text x="353.000 366.800 380.600" y="85" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">372</text>
+<text x="353" y="105" font-size="10" fill="#cbb2d0">Pull requests · 1y</text>
+<text x="221.000" y="137" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">6</text>
+<text x="221" y="153" font-size="10" fill="#cbb2d0">Stars earned</text>
+<text x="353.000" y="137" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">7</text>
+<text x="353" y="153" font-size="10" fill="#cbb2d0">Commit repos · 1y</text>
+<text x="20.000 33.800" y="137" font-size="23.000" font-weight="600" style="font-variant-numeric:tabular-nums" fill="#fff1f5">46</text>
+<text x="20" y="153" font-size="10" fill="#cbb2d0">Public repositories</text>
+</g>
+</svg>
