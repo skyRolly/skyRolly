@@ -8,15 +8,15 @@
 <g clip-path="url(#bar)">
 <g clip-path="url(#bar-reveal)">
 <defs><linearGradient id="language-0"><stop stop-color="#d6426e"/><stop offset="1" stop-color="#f56892"/></linearGradient></defs>
-<rect x="20.00000" y="49" width="293.80066" height="13" fill="url(#language-0)"/>
+<rect x="20.00000" y="49" width="294.14427" height="13" fill="url(#language-0)"/>
 <defs><linearGradient id="language-1"><stop stop-color="#2f6491"/><stop offset="1" stop-color="#5589b3"/></linearGradient></defs>
-<rect x="313.80066" y="49" width="138.03623" height="13" fill="url(#language-1)"/>
+<rect x="314.14427" y="49" width="137.76681" height="13" fill="url(#language-1)"/>
 <defs><linearGradient id="language-2"><stop stop-color="#79c547"/><stop offset="1" stop-color="#9ce56d"/></linearGradient></defs>
-<rect x="451.83689" y="49" width="8.83024" height="13" fill="url(#language-2)"/>
+<rect x="451.91107" y="49" width="8.80196" height="13" fill="url(#language-2)"/>
 <defs><linearGradient id="language-3"><stop stop-color="#c84321"/><stop offset="1" stop-color="#e76949"/></linearGradient></defs>
-<rect x="460.66713" y="49" width="7.78517" height="13" fill="url(#language-3)"/>
+<rect x="460.71303" y="49" width="7.76023" height="13" fill="url(#language-3)"/>
 <defs><linearGradient id="language-4"><stop stop-color="#7a7282"/><stop offset="1" stop-color="#9e96a5"/></linearGradient></defs>
-<rect x="468.45230" y="49" width="6.54770" height="13" fill="url(#language-4)"/>
+<rect x="468.47327" y="49" width="6.52673" height="13" fill="url(#language-4)"/>
 </g>
 <defs><linearGradient id="bar-glint"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".65"/></linearGradient></defs>
 <rect x="6" y="49" width="14" height="13" fill="url(#bar-glint)" opacity="0" aria-hidden="true">
