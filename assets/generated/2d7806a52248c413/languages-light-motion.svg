@@ -8,15 +8,15 @@
 <g clip-path="url(#bar)">
 <g clip-path="url(#bar-reveal)">
 <defs><linearGradient id="language-0"><stop stop-color="#d6426e"/><stop offset="1" stop-color="#f56892"/></linearGradient></defs>
-<rect x="20.00000" y="49" width="294.14427" height="13" fill="url(#language-0)"/>
+<rect x="20.00000" y="49" width="297.12380" height="13" fill="url(#language-0)"/>
 <defs><linearGradient id="language-1"><stop stop-color="#2f6491"/><stop offset="1" stop-color="#5589b3"/></linearGradient></defs>
-<rect x="314.14427" y="49" width="137.76681" height="13" fill="url(#language-1)"/>
+<rect x="317.12380" y="49" width="135.39720" height="13" fill="url(#language-1)"/>
 <defs><linearGradient id="language-2"><stop stop-color="#79c547"/><stop offset="1" stop-color="#9ce56d"/></linearGradient></defs>
-<rect x="451.91107" y="49" width="8.80196" height="13" fill="url(#language-2)"/>
+<rect x="452.52100" y="49" width="8.55416" height="13" fill="url(#language-2)"/>
 <defs><linearGradient id="language-3"><stop stop-color="#c84321"/><stop offset="1" stop-color="#e76949"/></linearGradient></defs>
-<rect x="460.71303" y="49" width="7.76023" height="13" fill="url(#language-3)"/>
+<rect x="461.07516" y="49" width="7.54176" height="13" fill="url(#language-3)"/>
 <defs><linearGradient id="language-4"><stop stop-color="#7a7282"/><stop offset="1" stop-color="#9e96a5"/></linearGradient></defs>
-<rect x="468.47327" y="49" width="6.52673" height="13" fill="url(#language-4)"/>
+<rect x="468.61692" y="49" width="6.38308" height="13" fill="url(#language-4)"/>
 </g>
 <defs><linearGradient id="bar-glint"><stop stop-color="#ffffff" stop-opacity="0"/><stop offset="1" stop-color="#ffffff" stop-opacity=".65"/></linearGradient></defs>
 <rect x="6" y="49" width="14" height="13" fill="url(#bar-glint)" opacity="0" aria-hidden="true">
@@ -26,10 +26,10 @@
 </g>
 <circle cx="24" cy="80" r="4" fill="#f34b7d"/>
 <text x="35" y="84" font-size="11" fill="#462039">C++</text>
-<text x="150" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">64.6%</text>
+<text x="150" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">65.3%</text>
 <circle cx="179" cy="80" r="4" fill="#3572A5"/>
 <text x="190" y="84" font-size="11" fill="#462039">Python</text>
-<text x="305" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">30.3%</text>
+<text x="305" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">29.8%</text>
 <circle cx="334" cy="80" r="4" fill="#89e051"/>
 <text x="345" y="84" font-size="11" fill="#462039">Shell</text>
 <text x="460" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">1.9%</text>
