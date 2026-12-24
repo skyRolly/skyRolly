@@ -7,19 +7,19 @@
 <defs><clipPath id="bar"><rect x="20" y="49" width="455" height="13" rx="6.5"/></clipPath></defs>
 <g clip-path="url(#bar)">
 <defs><linearGradient id="language-0"><stop stop-color="#d6426e"/><stop offset="1" stop-color="#f56892"/></linearGradient></defs>
-<rect x="20.00000" y="49" width="292.79559" height="13" fill="url(#language-0)"/>
+<rect x="20.00000" y="49" width="292.72383" height="13" fill="url(#language-0)"/>
 <defs><linearGradient id="language-1"><stop stop-color="#2f6491"/><stop offset="1" stop-color="#5589b3"/></linearGradient></defs>
-<rect x="312.79559" y="49" width="138.84528" height="13" fill="url(#language-1)"/>
+<rect x="312.72383" y="49" width="138.93190" height="13" fill="url(#language-1)"/>
 <defs><linearGradient id="language-2"><stop stop-color="#79c547"/><stop offset="1" stop-color="#9ce56d"/></linearGradient></defs>
-<rect x="451.64087" y="49" width="8.29711" height="13" fill="url(#language-2)"/>
+<rect x="451.65574" y="49" width="8.29183" height="13" fill="url(#language-2)"/>
 <defs><linearGradient id="language-3"><stop stop-color="#c84321"/><stop offset="1" stop-color="#e76949"/></linearGradient></defs>
-<rect x="459.93798" y="49" width="7.31132" height="13" fill="url(#language-3)"/>
+<rect x="459.94756" y="49" width="7.30667" height="13" fill="url(#language-3)"/>
 <defs><linearGradient id="language-4"><stop stop-color="#7a7282"/><stop offset="1" stop-color="#9e96a5"/></linearGradient></defs>
-<rect x="467.24930" y="49" width="7.75070" height="13" fill="url(#language-4)"/>
+<rect x="467.25423" y="49" width="7.74577" height="13" fill="url(#language-4)"/>
 </g>
 <circle cx="24" cy="80" r="4" fill="#f34b7d"/>
 <text x="35" y="84" font-size="11" fill="#462039">C++</text>
-<text x="150" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">64.4%</text>
+<text x="150" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">64.3%</text>
 <circle cx="179" cy="80" r="4" fill="#3572A5"/>
 <text x="190" y="84" font-size="11" fill="#462039">Python</text>
 <text x="305" y="84" text-anchor="end" font-size="11" style="font-variant-numeric:tabular-nums" fill="#85536f">30.5%</text>
